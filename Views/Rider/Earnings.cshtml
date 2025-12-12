@@ -1,0 +1,59 @@
+﻿@{
+    Layout = "_RiderLayout";
+    ViewData["Title"] = "Earnings";
+    ViewData["ActivePage"] = "Earnings";
+}
+
+<h2>Earnings Overview</h2>
+
+<div class="row mt-4">
+    <div class="col-md-4">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Total Earnings</h5>
+                <p class="card-text">@Model.TotalEarnings.ToString("C")</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-info mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Total Deliveries</h5>
+                <p class="card-text">@Model.TotalDeliveries</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h3 class="mt-4">Recent Earnings</h3>
+
+<table class="table table-striped table-bordered mt-2">
+    <thead class="table-dark">
+        <tr>
+            <th>Order ID</th>
+            <th>Customer</th>
+            <th>Amount</th>
+            <th>Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model.RecentOrders != null)
+        {
+            foreach (var order in Model.RecentOrders)
+            {
+                <tr>
+                    <td>@order.Id</td>
+                    <td>@order.CustomerName</td>
+                    <td>@order.Total.ToString("C")</td>
+                    <td>@order.DeliveredAt?.ToString("dd MMM yyyy")</td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="4" class="text-center">No earnings data found.</td>
+            </tr>
+        }
+    </tbody>
+</table>

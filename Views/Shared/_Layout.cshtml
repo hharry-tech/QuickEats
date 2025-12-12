@@ -1,0 +1,407 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - quickeats</title>
+    <link rel="icon" type="image/png" href="~/icons/icon.png">
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/styleesheet/main.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <environment include="Development">
+        <script src="https://ajax.aspnetcdn.com/ajax/jquery/jquery-3.6.0.min.js"></script>
+        <script src="https://ajax.aspnetcdn.com/ajax/jquery.validate/1.19.3/jquery.validate.min.js"></script>
+        <script src="https://ajax.aspnetcdn.com/ajax/mvc/5.2.3/jquery.validate.unobtrusive.min.js"></script>
+    </environment>
+
+</head>
+<body>
+    <header class="navbar">
+        <!-- Logo -->
+        <div class="logo">
+            <img src="~/icons/logioweb.png" alt="Logo" />
+        </div>
+
+        <!-- Navigation Links -->
+        <nav class="nav-links">
+            <a asp-controller="Home" asp-action="Index">HOME</a>
+            <!-- Restaurant Dropdown on Hover -->
+            <div class="dropdown restaurant-dropdown">
+                <a asp-controller="Home" asp-action="Restaurant">RESTAURANT</a>
+                <div class="dropdown-content restaurant-region-dropdown">
+                    <div class="restaurant-columns">
+
+                        <div class="restaurant-col">
+                            <h4>North India</h4>
+                            <ul>
+                                <li><a asp-controller="Restaurant" asp-action="ByRegion" asp-route-region="punjab">Punjab</a></li>
+                                <li><a asp-controller="Restaurant" asp-action="ByRegion" asp-route-region="delhi">Delhi</a></li>
+                                <li><a asp-controller="Restaurant" asp-action="ByRegion" asp-route-region="himachal-pradesh">Himachal Pradesh</a></li>
+                                <li><a asp-controller="Restaurant" asp-action="ByRegion" asp-route-region="haryana">Haryana</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="restaurant-col">
+                            <h4>West India</h4>
+                            <ul>
+                                <li><a asp-controller="Restaurant" asp-action="ByRegion" asp-route-region="mumbai">Mumbai</a></li>
+                                <li><a asp-controller="Restaurant" asp-action="ByRegion" asp-route-region="goa">Goa</a></li>
+                                <li><a asp-controller="Restaurant" asp-action="ByRegion" asp-route-region="rajasthan">Rajasthan</a></li>
+                                <li><a asp-controller="Restaurant" asp-action="ByRegion" asp-route-region="gujarat">Gujarat</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="restaurant-col">
+                            <h4>South India</h4>
+                            <ul>
+                                <li><a asp-controller="Restaurant" asp-action="ByRegion" asp-route-region="karnataka">Karnataka</a></li>
+                                <li><a asp-controller="Restaurant" asp-action="ByRegion" asp-route-region="tamil-nadu">Tamil Nadu</a></li>
+                                <li><a asp-controller="Restaurant" asp-action="ByRegion" asp-route-region="kerala">Kerala</a></li>
+                                <li><a asp-controller="Restaurant" asp-action="ByRegion" asp-route-region="andhra-pradesh">Andhra Pradesh</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="restaurant-col">
+                            <h4>East India</h4>
+                            <ul>
+                                <li><a asp-controller="Restaurant" asp-action="ByRegion" asp-route-region="west-bengal">West Bengal</a></li>
+                                <li><a asp-controller="Restaurant" asp-action="ByRegion" asp-route-region="assam">Assam</a></li>
+                                <li><a asp-controller="Restaurant" asp-action="ByRegion" asp-route-region="odisha">Odisha</a></li>
+                                <li><a asp-controller="Restaurant" asp-action="ByRegion" asp-route-region="jharkhand">Jharkhand</a></li>
+                            </ul>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <a asp-controller="Home" asp-action="About">ABOUT US</a>
+            <a asp-controller="Home" asp-action="Contact">CONTACT US</a>
+
+            <!-- More Dropdown -->
+            <div class="dropdown">
+                <label class="dropbtn">MORE <i class="fas fa-caret-down"></i></label>
+                <div class="dropdown-content">
+                    <a asp-controller="Home" asp-action="Gallery">Gallery</a>
+                    <a asp-controller="Home" asp-action="Blogs"> Our Blogs</a>
+                    <a asp-controller="Home" asp-action="Deliveryboy">Delivery Boy</a>
+                    <a asp-controller="Home" asp-action="AdminLogin">Admin</a>
+                </div>
+            </div>
+            <!-- Voice Search Button -->
+            <button id="voiceSearchBtn" title="Voice Search">🎤</button>
+
+            <!-- AI Chat Button -->
+            <button id="aiChatBtn" title="AI Chat">💬</button>
+
+            <!-- Voice Modal -->
+            <div id="voiceModal" class="voice-modal">
+                <div class="voice-modal-content">
+                    <button id="closeVoiceModal">✖</button>
+                    <h3>Listening...</h3>
+                    <p id="voiceTranscript"></p>
+                </div>
+            </div>
+
+            <!-- AI Chat Modal -->
+            <div id="aiChatModal" class="voice-modal">
+                <div class="voice-modal-content">
+                    <button id="closeChatModal">✖</button>
+                    <h3>AI Chat</h3>
+                    <div id="chatContent" style="height:250px; overflow-y:auto; text-align:left; margin-bottom:15px;"></div>
+                    <input type="text" id="chatInput" placeholder="Type your question..." style="width:80%; padding:6px;" />
+                    <button id="sendChatBtn">Send</button>
+                </div>
+            </div>
+
+
+
+        </nav>
+
+        <!-- Right Side: Cart & Account -->
+        <div class="nav-right">
+            <a asp-controller="Home" asp-action="Cart" class="cart-link nav-item"><i class="fas fa-shopping-cart"></i> CART</a>
+            @using Microsoft.AspNetCore.Http
+            @inject IHttpContextAccessor HttpContextAccessor
+
+            @{
+                var userName = HttpContextAccessor.HttpContext.Session.GetString("UserName");
+            }
+
+            <div class="account-dropdown nav-item">
+                @if (!string.IsNullOrEmpty(userName))
+                {
+                    <a href="#" class="account-link"><i class="fas fa-user"></i> @userName</a>
+                    <ul class="dropdown">
+                        <li><a asp-controller="Home" asp-action="Logout">Logout</a></li>
+                    </ul>
+                }
+                else
+                {
+                    <a href="#" class="account-link"><i class="fas fa-user"></i> ACCOUNT</a>
+                    <ul class="dropdown">
+                        <li><a asp-controller="Home" asp-action="Login">Sign In</a></li>
+                        <li><a asp-controller="Home" asp-action="Login">Sign Up</a></li>
+                        <li><a asp-controller="Home" asp-action="Track">Track</a></li>
+                    </ul>
+                }
+            </div>
+
+        </div>
+    </header>
+
+    <div class="container-fluid">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <!-- Logo & About -->
+            <div class="footer-box">
+                <img src="@Url.Content("~/icons/logioweb.png")" alt="Quick Eats Logo" class="footer-logo" />
+                <p>
+                    From the moment you place your order, our warm hospitality and exceptional service shine through
+                    delivering not just food, but an experience. Let the rich, smoky flavors of our authentic Tandoori cuisine
+                    bring the charm of fine dining straight to your doorstep.
+                </p>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-box">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a asp-controller="Home" asp-action="Index">Home</a></li>
+                    <li><a asp-controller="Home" asp-action="About">About Us</a></li>
+                    <li><a asp-controller="Home" asp-action="Contact">Contact Us</a></li>
+                    <li><a asp-controller="Home" asp-action="Login">Sign In</a></li>
+                    <li><a asp-controller="Home" asp-action="Login">Sign Up</a></li>
+                    <li><a asp-controller="Home" asp-action="Gallery">Gallery</a></li>
+                </ul>
+            </div>
+
+            <!-- More Links -->
+            <div class="footer-box">
+                <h3>More Links</h3>
+                <ul class="footer-links">
+                    <li><a asp-controller="Home" asp-action="Restaurant">Restaurant</a></li>
+                    <li><a asp-controller="Home" asp-action="Blogs">Blogs</a></li>
+                    <li><a asp-controller="Home" asp-action="Review">Review</a></li>
+                    <li><a asp-controller="Home" asp-action="Deliveryboy">Delivery-boy</a></li>
+                    <li><a asp-controller="Home" asp-action="Faq">Faq</a></li>
+                    <li><a asp-controller="Home" asp-action="Partnerwithus">Partner With Us</a></li>
+                    <li><a asp-controller="RestaurantDashboard" asp-action="Login">Restaurant Dashboard</a></li>
+                    <li> <a asp-controller="Rider" asp-action="Login">Rider Login</a></li>
+                </ul>
+            </div>
+
+            <!-- Newsletter & Social -->
+            <div class="footer-box">
+                <h3>Newsletter</h3>
+                <form class="footer-newsletter">
+                    <input type="email" placeholder="Your email address" required>
+                    <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                </form>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 <span>Quick Eats</span>. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+    <script>
+        window.addEventListener('scroll', function () {
+          const navbar = document.querySelector('.navbar');
+          if (window.scrollY > 50) {
+            navbar.classList.add('scrolled');
+          } else {
+            navbar.classList.remove('scrolled');
+          }
+        });
+    </script>
+
+    <script>
+        document.querySelector('.restaurant-tab').addEventListener('click', function (e) {
+          e.preventDefault();
+          document.getElementById('restaurantDropdown').classList.toggle('show');
+        });
+
+        // Optional: Hide when clicking outside
+        window.addEventListener('click', function (e) {
+          const dropdown = document.getElementById('restaurantDropdown');
+          if (!e.target.closest('.restaurant-tab') && !e.target.closest('#restaurantDropdown')) {
+            dropdown.classList.remove('show');
+          }
+        });
+    </script>
+    <script>
+                // Tab Switching
+        document.querySelectorAll('.faq-sidebar li').forEach(tab => {
+          tab.addEventListener('click', () => {
+            // Remove active from all
+            document.querySelectorAll('.faq-sidebar li').forEach(el => el.classList.remove('active-tab'));
+            document.querySelectorAll('.faq-tab').forEach(el => el.classList.remove('active-tab-content'));
+
+            // Add active to selected
+            tab.classList.add('active-tab');
+            document.getElementById(tab.dataset.tab).classList.add('active-tab-content');
+          });
+        });
+
+        // Accordion Toggle
+        document.querySelectorAll('.faq-title').forEach(title => {
+          title.addEventListener('click', () => {
+            const desc = title.nextElementSibling;
+            const toggle = title.querySelector('.faq-toggle');
+
+            if (desc.style.maxHeight) {
+              desc.style.maxHeight = null;
+              toggle.textContent = '+';
+            } else {
+              // Close others
+              document.querySelectorAll('.faq-desc').forEach(d => d.style.maxHeight = null);
+              document.querySelectorAll('.faq-toggle').forEach(t => t.textContent = '+');
+
+              desc.style.maxHeight = desc.scrollHeight + "px";
+              toggle.textContent = '−';
+            }
+          });
+        });
+
+    </script>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+    <script>
+                const reviews = [
+          { text: "Andrew helped me get the disability I deserved. Couldn’t be more thankful!", author: "Clark Neitzel" },
+          { text: "Highly recommended. Process was smooth and effective!", author: "Gary Tuck" },
+          { text: "He fought hard for my claim and delivered results. 5 stars!", author: "Ernest Saunders" },
+          { text: "Fast response and great results with the VA case.", author: "Harrison Bates" },
+          { text: "Andrew is the go-to person for veterans in need.", author: "Michael Sabatino" },
+          { text: "I never thought I’d win my case. Andrew made it happen.", author: "Marvin Morrison" },
+        ];
+
+        let currentPage = 1;
+        const itemsPerPage = 3;
+
+        function displayReviews(page) {
+          const start = (page - 1) * itemsPerPage;
+          const sliced = reviews.slice(start, start + itemsPerPage);
+          const container = document.getElementById("review-container");
+          container.innerHTML = "";
+
+          sliced.forEach(r => {
+            const div = document.createElement("div");
+            div.className = "review-card";
+            div.innerHTML = `<p>${r.text}</p><strong>- ${r.author}</strong>`;
+            container.appendChild(div);
+          });
+
+          displayPagination();
+        }
+
+        function displayPagination() {
+          const totalPages = Math.ceil(reviews.length / itemsPerPage);
+          const pagination = document.getElementById("pagination");
+          pagination.innerHTML = "";
+
+          for (let i = 1; i <= totalPages; i++) {
+            const btn = document.createElement("button");
+            btn.innerText = i;
+            if (i === currentPage) btn.style.backgroundColor = "#00796b";
+            btn.onclick = () => {
+              currentPage = i;
+              displayReviews(currentPage);
+            };
+            pagination.appendChild(btn);
+          }
+        }
+
+        document.getElementById("reviewForm").addEventListener("submit", function (e) {
+          e.preventDefault();
+          alert("Thank you! Your review has been submitted.");
+          this.reset();
+        });
+
+        window.onload = () => displayReviews(currentPage);
+    </script>
+    <script>
+               // ===== Voice Search =====
+        const voiceBtn = document.getElementById('voiceSearchBtn');
+        const voiceModal = document.getElementById('voiceModal');
+        const closeVoiceModal = document.getElementById('closeVoiceModal');
+        const transcriptEl = document.getElementById('voiceTranscript');
+
+        voiceBtn.addEventListener('click', () => {
+            voiceModal.style.display = 'flex';
+            const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+            recognition.lang = 'en-US';
+            recognition.start();
+
+            recognition.onresult = function (event) {
+                const transcript = event.results[0][0].transcript;
+                transcriptEl.textContent = transcript;
+                window.location.href = `/Home/Search?query=${encodeURIComponent(transcript)}`;
+            };
+
+            recognition.onerror = function () {
+                transcriptEl.textContent = "Voice recognition error!";
+            };
+
+            recognition.onend = () => recognition.stop();
+        });
+
+        closeVoiceModal.addEventListener('click', () => {
+            voiceModal.style.display = 'none';
+        });
+
+        // ===== AI Chat =====
+        const aiBtn = document.getElementById('aiChatBtn');
+        const aiModal = document.getElementById('aiChatModal');
+        const closeChatModal = document.getElementById('closeChatModal');
+        const chatInput = document.getElementById('chatInput');
+        const chatContent = document.getElementById('chatContent');
+        const sendChatBtn = document.getElementById('sendChatBtn');
+
+        aiBtn.addEventListener('click', () => aiModal.style.display = 'flex');
+        closeChatModal.addEventListener('click', () => aiModal.style.display = 'none');
+
+        sendChatBtn.addEventListener('click', async () => {
+            const message = chatInput.value.trim();
+            if (!message) return;
+
+            chatContent.innerHTML += `<div style="color:blue;">You: ${message}</div>`;
+            chatInput.value = "";
+
+            const response = await fetch('/Home/AiChat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ message })
+            }).then(res => res.json());
+
+            if (response.success) {
+                chatContent.innerHTML += `<div style="color:black;">AI: ${response.response}</div>`;
+            } else {
+                chatContent.innerHTML += `<div style="color:red;">Error: ${response.error}</div>`;
+            }
+            chatContent.scrollTop = chatContent.scrollHeight;
+        });
+
+    </script>
+</body>
+</html>

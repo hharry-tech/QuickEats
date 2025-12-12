@@ -1,0 +1,21 @@
+﻿@model quickeats.Models.Order
+@{
+    ViewData["Title"] = "Order Confirmation";
+}
+
+<div class="order-header">
+    <h1>Order Confirmed!</h1>
+    <p>Thank you for ordering with QuickEats</p>
+</div>
+
+<div class="order-card">
+    <p><strong>Order ID:</strong> @Model.Id</p>
+    <p><strong>Restaurant:</strong> @Model.RestaurantName</p>
+    <p><strong>Dish:</strong> @Model.DishName</p>
+    <p><strong>Quantity:</strong> @Model.Quantity</p>
+    <p><strong>Price per Dish:</strong> ₹@Model.DishPrice</p>
+    <p><strong>Total Price:</strong> ₹@Model.TotalPrice</p>
+    <p><strong>Customer:</strong> @Model.CustomerName</p>
+    <p><strong>Payment Method:</strong> @Model.PaymentMethod</p>
+    <p><strong>Order Date:</strong> @Model.OrderDate.ToString("g")</p>
+</div>

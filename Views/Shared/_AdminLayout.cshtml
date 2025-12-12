@@ -1,0 +1,54 @@
+﻿@{
+    Layout = null;
+    var active = ViewBag.Active as string ?? "";
+    var title = ViewBag.Title as string ?? "Admin Panel";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>@title - QuickEats Admin</title>
+    <link rel="icon" type="image/png" href="~/icons/icon.png">
+    <link rel="stylesheet" href="~/styleesheet/admin-style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2>🍽 QuickEats</h2>
+        <a href="@Url.Action("Dashboard", "Admin")" class="@(active == "Dashboard" ? "active" : "")"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+        <a href="@Url.Action("AddRestaurant", "Admin")" class="@(active == "Restaurants" ? "active" : "")"><i class="fas fa-store"></i> Restaurants</a>
+        <a href="@Url.Action("ViewQuestions", "Admin")" class="@(active == "Questions" ? "active" : "")">
+            <i class="fas fa-question-circle"></i> View Asked Questions
+        </a>
+
+        <a href="@Url.Action("AddNewDish", "Admin")" class="@(active == "Dishes" ? "active" : "")"><i class="fas fa-utensils"></i> Dishes</a>
+        <a href="@Url.Action("ViewDishes", "Admin")" class="@(ViewBag.Active == "ViewDishes" ? "active" : "")"><i class="fas fa-pizza-slice"></i> View Dishes</a>
+        <a href="@Url.Action("UploadBlog", "Admin")" class="@(active == "Blogs" ? "active" : "")"><i class="fas fa-blog"></i> Blogs</a>
+        <a href="@Url.Action("UploadGallery", "Admin")" class="@(active == "Gallery" ? "active" : "")"><i class="fas fa-images"></i> Gallery</a>
+        <a href="@Url.Action("Users", "Admin")" class="@(active == "Users" ? "active" : "")"><i class="fas fa-users"></i> Users</a>
+        <a href="@Url.Action("Reservations", "Admin")" class="@(active == "Reservations" ? "active" : "")"><i class="fas fa-calendar-alt"></i> Reservations</a>
+        <a href="@Url.Action("Orders", "Admin")" class="@(active == "Orders" ? "active" : "")"><i class="fas fa-box"></i> Orders</a>
+        <a href="@Url.Action("Coupons", "Admin")" class="@(active == "Coupons" ? "active" : "")"><i class="fas fa-ticket-alt"></i> Coupons</a>
+        <a href="@Url.Action("Analytics", "Admin")" class="@(active == "Analytics" ? "active" : "")"><i class="fas fa-chart-line"></i> Analytics</a>
+        <a href="@Url.Action("Settings", "Admin")" class="@(active == "Settings" ? "active" : "")"><i class="fas fa-cogs"></i> Settings</a>
+        <a href="@Url.Action("Restaurants", "Admin")" class="@(active == "ViewRestaurants" ? "active" : "")"><i class="fas fa-list"></i> View Restaurants</a>
+        <a href="@Url.Action("ViewBlogs", "Admin")" class="@(active == "ViewBlogs" ? "active" : "")">
+            <i class="fas fa-blog"></i> View Blogs
+        </a>
+        <a href="@Url.Action("ViewGallery", "Admin")" class="@(active == "ViewGallery" ? "active" : "")">
+            <i class="fas fa-images"></i> View Gallery
+        </a>
+
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        @RenderBody()
+    </main>
+    @RenderSection("Scripts", required: false)
+
+</body>
+</html>

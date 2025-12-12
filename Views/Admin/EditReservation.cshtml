@@ -1,0 +1,49 @@
+﻿@model quickeats.Models.Reservation
+
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewBag.Title = "Edit Reservation";
+}
+
+<h2>Edit Reservation - #@Model.Id</h2>
+
+<form asp-action="EditReservation" method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="mb-2">
+        <label asp-for="Name"></label>
+        <input asp-for="Name" class="form-control" />
+    </div>
+
+    <div class="mb-2">
+        <label asp-for="Email"></label>
+        <input asp-for="Email" class="form-control" />
+    </div>
+
+    <div class="mb-2">
+        <label asp-for="Phone"></label>
+        <input asp-for="Phone" class="form-control" />
+    </div>
+
+    <div class="mb-2">
+        <label asp-for="Restaurant"></label>
+        <input asp-for="Restaurant" class="form-control" />
+    </div>
+
+    <div class="mb-2">
+        <label asp-for="Date"></label>
+        <input asp-for="Date" type="date" class="form-control" />
+    </div>
+
+    <div class="mb-2">
+        <label asp-for="Time"></label>
+        <input asp-for="Time" type="time" class="form-control" />
+    </div>
+
+    <div class="mb-2">
+        <label asp-for="People"></label>
+        <input asp-for="People" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-2">Update Reservation</button>
+</form>

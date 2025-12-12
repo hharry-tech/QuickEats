@@ -1,0 +1,75 @@
+﻿@model quickeats.Models.Order
+@{
+    ViewData["Title"] = "Order Page";
+}
+
+<div class="order-header">
+    <div class="overlay">
+        <h1>Place Your Order!</h1>
+        <p>Fill in the details below to complete your orde</p>
+    </div>
+</div>
+
+<div class="order-form-container">
+    <form asp-action="Order" method="post" class="order-form">
+        @Html.AntiForgeryToken()
+
+        <input type="hidden" asp-for="DishId" />
+        <input type="hidden" asp-for="DishName" />
+        <input type="hidden" asp-for="DishPrice" />
+        <input type="hidden" asp-for="RestaurantId" />
+        <input type="hidden" asp-for="RestaurantName" />
+
+        <h2 class="order-title">Order: @Model.DishName</h2>
+        <h4 class="restaurant-name">Restaurant: @Model.RestaurantName</h4>
+
+        <div class="form-group">
+            <label>Quantity</label>
+            <input asp-for="Quantity" type="number" min="1" class="form-control" id="qty" />
+        </div>
+
+        <div class="form-group">
+            <label>Name</label>
+            <input asp-for="CustomerName" class="form-control" />
+        </div>
+
+        <div class="form-group">
+            <label>Email</label>
+            <input asp-for="Email" class="form-control" />
+        </div>
+
+        <div class="form-group">
+            <label>Phone</label>
+            <input asp-for="Phone" class="form-control" />
+        </div>
+
+        <div class="form-group">
+            <label>Address</label>
+            <textarea asp-for="Address" class="form-control"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Payment Method</label>
+            <select asp-for="PaymentMethod" class="form-control">
+                <option value="COD">Cash on Delivery</option>
+                <option value="Online">Online Payment</option>
+            </select>
+        </div>
+
+        <p class="total-price">Total: ₹<span id="total">@Model.DishPrice</span></p>
+
+        <button type="submit" class="btn-order-submit">Place Order</button>
+    </form>
+</div>
+
+<script>
+    const qtyInput = document.getElementById('qty');
+    const totalSpan = document.getElementById('total');
+    const price = @Model.DishPrice;
+
+    qtyInput.addEventListener('input', () => {
+        const qty = parseInt(qtyInput.value) || 1;
+        totalSpan.textContent = (price * qty).toFixed(2);
+    });
+</script>
+

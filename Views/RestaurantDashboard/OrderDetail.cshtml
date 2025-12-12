@@ -1,0 +1,42 @@
+﻿@model quickeats.Models.Order
+@{
+    Layout = "_RestaurantLayout";
+    ViewData["Title"] = "Order Details";
+}
+
+<h2>Order Details</h2>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<div class="card mb-3">
+    <div class="card-header">
+        Order #@Model.Id
+    </div>
+    <div class="card-body">
+        <p><strong>Dish:</strong> @Model.DishName</p>
+        <p><strong>Quantity:</strong> @Model.Quantity</p>
+        <p><strong>Price per Dish:</strong> ₹@Model.DishPrice</p>
+        <p><strong>Total Price:</strong> ₹@Model.TotalPrice</p>
+        <p><strong>Customer Name:</strong> @Model.CustomerName</p>
+        <p><strong>Email:</strong> @Model.Email</p>
+        <p><strong>Phone:</strong> @Model.Phone</p>
+        <p><strong>Address:</strong> @Model.Address</p>
+        <p><strong>Payment Method:</strong> @Model.PaymentMethod</p>
+        <p><strong>Order Date:</strong> @Model.OrderDate.ToString("dd MMM yyyy HH:mm")</p>
+    </div>
+    <div class="card-footer">
+        <a asp-action="EditOrder" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a>
+        <form asp-action="DeleteOrder" asp-route-id="@Model.Id" method="post" style="display:inline-block;" onsubmit="return confirm('Are you sure you want to delete this order?');">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="btn btn-danger">Delete</button>
+        </form>
+        <a asp-action="Orders" class="btn btn-secondary">Back to Orders</a>
+    </div>
+</div>

@@ -1,0 +1,61 @@
+﻿@*
+    Restaurant Layout for Dashboard Pages
+    Location: Views/Shared/_RestaurantLayout.cshtml
+*@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - QuickEats Restaurant Dashboard</title>
+
+    <link rel="stylesheet" href="~/styleesheet/Restaurantdashbord.css" asp-append-version="true" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+   
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside>
+        <h2>QuickEats</h2>
+        <nav>
+            <a asp-controller="RestaurantDashboard" asp-action="Index"
+               class="@(ViewBag.Active == "Dashboard" ? "active" : "")" title="Dashboard">Dashboard🏠</a>
+
+            <a asp-controller="RestaurantDashboard" asp-action="AddMenuItem"
+               class="@(ViewBag.Active == "AddMenuItem" ? "active" : "")" title="Add Menu">Add Menu🍽️</a>
+
+            <a asp-controller="RestaurantDashboard" asp-action="Gallery"
+               class="@(ViewBag.Active == "ManageGallery" ? "active" : "")" title="Gallery">Gallery🖼️</a>
+
+            <a asp-controller="RestaurantDashboard" asp-action="Orders"
+               class="@(ViewBag.Active == "Orders" ? "active" : "")" title="Orders">Orders🛒</a>
+
+            <a asp-controller="RestaurantDashboard" asp-action="Reservations"
+               class="@(ViewBag.Active == "Reservations" ? "active" : "")" title="Reservations">Reservations📅</a>
+
+            <a asp-controller="RestaurantDashboard" asp-action="Analytics"
+               class="@(ViewBag.Active == "Analytics" ? "active" : "")" title="Analytics">Analytics📊</a>
+
+        </nav>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main>
+        <header>
+            <h1>@ViewData["Title"]</h1>
+            <form asp-controller="RestaurantDashboard" asp-action="Logout" method="post">
+                <button type="submit" class="logout-btn">Logout</button>
+            </form>
+        </header>
+
+        <section>
+            @RenderBody()
+        </section>
+    </main>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

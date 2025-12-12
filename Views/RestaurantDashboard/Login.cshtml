@@ -1,0 +1,25 @@
+﻿@{
+    Layout = "_RestaurantLayout";
+    ViewData["Title"] = "Restaurant Login";
+}
+
+<div class="login-container">
+    <div class="login-image"></div>
+    <form class="login-form" asp-action="Login" method="post">
+        <h2 class="login-title">Restaurant Login</h2>
+
+        <div class="form-group">
+            <label class="form-label" for="restaurantId">Restaurant ID</label>
+            <input class="form-control" type="number" name="restaurantId" id="restaurantId" required />
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" for="password">Password</label>
+            <input class="form-control" type="password" name="password" id="password" required />
+        </div>
+
+        <div class="error-message">@ViewBag.Error</div>
+
+        <button type="submit" class="btn btn-login">Login</button>
+    </form>
+</div>

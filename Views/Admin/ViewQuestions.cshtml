@@ -1,0 +1,52 @@
+﻿@model List<quickeats.Models.AskQuestion>
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewBag.Title = "View Questions";
+    ViewBag.Active = "ViewQuestions";
+}
+
+<h2>Asked Questions</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Contact Number</th>
+            <th>Message</th>
+            <th>Submitted At</th>
+            <th>Actions</th> <!-- New header for edit/delete -->
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            int count = 1;
+            foreach (var q in Model)
+            {
+                <tr>
+                    <td data-label="#">@count</td>
+                    <td data-label="Name">@q.Name</td>
+                    <td data-label="Email">@q.Email</td>
+                    <td data-label="Contact Number">@q.ContactNumber</td>
+                    <td data-label="Message">@q.Message</td>
+                    <td data-label="Submitted At">@q.SubmittedAt.ToString("g")</td>
+                    <td data-label="Actions">
+                        <a asp-controller="Admin" asp-action="EditQuestion" asp-route-id="@q.Id" class="btn btn-sm btn-primary">Edit</a>
+                        <form asp-controller="Admin" asp-action="DeleteQuestion" asp-route-id="@q.Id" method="post" style="display:inline;" onsubmit="return confirm('Are you sure you want to delete this question?');">
+                            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                count++;
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="7" style="text-align:center;">No questions found.</td>
+            </tr>
+        }
+    </tbody>
+</table>

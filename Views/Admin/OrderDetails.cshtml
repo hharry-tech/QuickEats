@@ -1,0 +1,65 @@
+﻿@model quickeats.Models.Order
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewBag.Title = "Order Details";
+    ViewBag.Active = "OrderDetails";
+}
+
+<h2 class="order-details-title">Order Details - #@Model.Id</h2>
+
+<div class="order-details-card">
+    <table class="order-details-table">
+        <tbody>
+            <tr>
+                <td class="label">Customer Name</td>
+                <td class="value">@Model.CustomerName</td>
+            </tr>
+            <tr>
+                <td class="label">Email</td>
+                <td class="value">@Model.Email</td>
+            </tr>
+            <tr>
+                <td class="label">Phone</td>
+                <td class="value">@Model.Phone</td>
+            </tr>
+            <tr>
+                <td class="label">Address</td>
+                <td class="value">@Model.Address</td>
+            </tr>
+            <tr>
+                <td class="label">Restaurant</td>
+                <td class="value">@Model.RestaurantName</td>
+            </tr>
+            <tr>
+                <td class="label">Dish</td>
+                <td class="value">@Model.DishName</td>
+            </tr>
+            <tr>
+                <td class="label">Quantity</td>
+                <td class="value">@Model.Quantity</td>
+            </tr>
+            <tr>
+                <td class="label">Price per Dish</td>
+                <td class="value">₹@Model.DishPrice</td>
+            </tr>
+            <tr>
+                <td class="label">Total Price</td>
+                <td class="value total-price">₹@Model.TotalPrice</td>
+            </tr>
+            <tr>
+                <td class="label">Payment Method</td>
+                <td class="value">
+                    <span class="badge @(Model.PaymentMethod == "COD" ? "badge-cod" : "badge-online")">
+                        @Model.PaymentMethod
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="label">Order Date</td>
+                <td class="value">@Model.OrderDate.ToString("g")</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<a asp-controller="Admin" asp-action="Orders" class="btn btn-back mt-3">Back to Orders</a>

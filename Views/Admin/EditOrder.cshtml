@@ -1,0 +1,68 @@
+﻿@model quickeats.Models.Order
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewBag.Title = "Edit Order";
+    ViewBag.Active = "Orders";
+}
+
+<h2>Edit Order - #@Model.Id</h2>
+
+<form asp-action="EditOrder" method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="form-group">
+        <label asp-for="CustomerName">Customer Name</label>
+        <input asp-for="CustomerName" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Email">Email</label>
+        <input asp-for="Email" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Phone">Phone</label>
+        <input asp-for="Phone" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Address">Address</label>
+        <input asp-for="Address" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="RestaurantName">Restaurant</label>
+        <input asp-for="RestaurantName" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="DishName">Dish</label>
+        <input asp-for="DishName" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Quantity">Quantity</label>
+        <input asp-for="Quantity" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="DishPrice">Price per Dish</label>
+        <input asp-for="DishPrice" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="PaymentMethod">Payment Method</label>
+        <select asp-for="PaymentMethod" class="form-control">
+            <option value="COD" selected="@Model.PaymentMethod == " COD"">COD</option>
+            <option value="Online" selected="@Model.PaymentMethod == " Online"">Online</option>
+        </select>
+    </div>
+
+    <div class="form-group mt-2">
+        <label asp-for="OrderDate">Order Date</label>
+        <input asp-for="OrderDate" type="datetime-local" class="form-control"
+               value="@Model.OrderDate.ToString("yyyy-MM-ddTHH:mm")" />
+    </div>
+
+    <button type="submit" class="btn btn-success mt-3">Update Order</button>
+</form>

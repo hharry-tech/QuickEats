@@ -1,0 +1,48 @@
+﻿@{
+    ViewData["Title"] = "Dini Page";
+}
+<section class="hero">
+    <div class="hero-text">
+        <h2 class="fade-in">Welcome To</h2>
+        <h1 class="slide-up">Quick Eats</h1>
+        <h1 class="slide-up delay">Find your Best Restaurant</h1>
+        <p class="fade-in delay2">You Stay At Home We Deliver! Your Food</p>
+        <a asp-controller="Home" asp-action="Restaurant" class="btn-order">ORDER NOW</a>
+    </div>
+    <img src="~/gallery/delivery-boyhome.png" alt="Delivery Boy" class="delivery-animation">
+
+</section>
+<!-- table-->
+<section class="reservation-section">
+    <h2 class="reservation-title">Make a Reservation at your<span> Favourite Restaurant</span></h2>
+
+    <div class="reservation-container">
+        <div class="reservation-image">
+            <img src="../gallery/reservation.jpeg" alt="Reservation Table Setup">
+        </div>
+
+        <div class="reservation-form">
+            <p style="text-align: center;">Booking a Table Online is Easy & Best</p>
+
+            <form>
+                <input type="text" name="name" placeholder="Your Name" required>
+                <input type="email" name="email" placeholder="Email" required>
+                <input type="text" name="phone" placeholder="Phone" required>
+                <input type="date" name="date" required>
+                <input type="time" name="time" required>
+                <input type="number" name="people" placeholder="No. of People" required>
+
+                <!-- Restaurant Dropdown -->
+                <select name="restaurant" required>
+                    <option value="" disabled selected>Select Restaurant</option>
+                    <option value="pizza-palace">Pizza Palace</option>
+                    <option value="punjabi-tadka">Punjabi Tadka</option>
+                    <option value="urban-biryani">Urban Biryani</option>
+                    <option value="tandoori-flames">Tandoori Flames</option>
+                </select>
+
+                <button type="submit" class="reserve-btn">Reserve Your Table Now</button>
+            </form>
+        </div>
+    </div>
+</section>

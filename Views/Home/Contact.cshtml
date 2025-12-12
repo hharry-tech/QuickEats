@@ -1,0 +1,142 @@
+﻿@model quickeats.Models.ContactPageViewModel
+@{
+    ViewData["Title"] = "Contact Page";
+}
+
+<section class="hero">
+    <div class="hero-text">
+        <h2 class="fade-in">Welcome To</h2>
+        <h1 class="slide-up">Quick Eats</h1>
+        <h1 class="slide-up delay">Find your Best Restaurant</h1>
+        <p class="fade-in delay2">You Stay At Home We Deliver! Your Food</p>
+        <a asp-controller="Home" asp-action="Restaurant" class="btn-order">ORDER NOW</a>
+    </div>
+    <img src="~/gallery/delivery-boyhome.png" alt="Delivery Boy" class="delivery-animation">
+</section>
+
+<!-- Contact Info -->
+<section class="contact-section">
+    <div class="contact-wrapper">
+        <div class="contact-text">
+            <h2>We’d Love to Hear From You</h2>
+            <p>
+                Whether you have a question about reservations, want to provide feedback,
+                or simply want to say hello — our team is here to assist. Contact us and let us
+                make your Royal Sultan experience even more delightful.
+            </p>
+        </div>
+        <div class="contact-details">
+            <h3>Contact Us</h3>
+            <p class="phone"><i class="fas fa-phone-alt"></i> <strong>0000000000</strong></p>
+            <p>Tel: 0000000000</p>
+            <p>Email: <a href="mailto:info@quickeats@gmail.com">info@quickeats@gmail.com</a></p>
+            <a asp-controller="Home" asp-action="Restaurant" class="contact-button">ORDER NOW</a>
+        </div>
+    </div>
+</section>
+
+<!-- Ask Question -->
+<section class="ask-question">
+    <div class="ask-wrapper">
+        <div class="ask-form">
+            <h2>Ask A Question</h2>
+
+            @if (ViewBag.QuestionSuccess != null)
+            {
+                <p style="color: green; font-weight: 600; padding: 10px 0;">@ViewBag.QuestionSuccess</p>
+            }
+
+            <form asp-action="SubmitQuestion" method="post">
+                @Html.ValidationSummary(false, "", new { @class = "text-danger" })
+
+                <input asp-for="AskQuestion.Name" placeholder="Name" class="form-control" />
+                <span asp-validation-for="AskQuestion.Name" style="color:red;"></span>
+
+                <input asp-for="AskQuestion.Email" placeholder="Email" class="form-control" />
+                <span asp-validation-for="AskQuestion.Email" style="color:red;"></span>
+
+                <input asp-for="AskQuestion.ContactNumber" placeholder="Contact Number" class="form-control" />
+                <span asp-validation-for="AskQuestion.ContactNumber" style="color:red;"></span>
+
+                <textarea asp-for="AskQuestion.Message" placeholder="Message" class="form-control"></textarea>
+                <span asp-validation-for="AskQuestion.Message" style="color:red;"></span>
+
+                <button type="submit">SEND MESSAGE</button>
+            </form>
+        </div>
+
+        <div class="ask-image">
+            <img src="~/gallery/askqusimg.jpeg" alt="Delicious Food" />
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+
+<div class="divider"></div>
+
+<!-- Reservation -->
+<section class="reservation-section">
+    <h2 class="reservation-title">Make a Reservation at your <span>Favourite Restaurant</span></h2>
+
+    <div class="reservation-container">
+        <div class="reservation-image">
+            <img src="~/gallery/reservation.jpeg" alt="Reservation Table Setup" />
+        </div>
+
+        <div class="reservation-form">
+            <p style="text-align: center;">Booking a Table Online is Easy & Best</p>
+
+            @if (TempData["ReserveSuccess"] != null)
+            {
+                <p style="color: green; font-weight: 600; padding: 10px 0;">@TempData["ReserveSuccess"]</p>
+            }
+
+            <<form asp-action="SubmitReservation" asp-controller="Home" method="post">
+
+                @Html.ValidationSummary(false, "", new { @class = "text-danger" })
+
+                <input asp-for="Reservation.Name" placeholder="Your Name" required />
+                <span asp-validation-for="Reservation.Name" style="color:red;"></span>
+
+                <input asp-for="Reservation.Email" placeholder="Email" type="email" required />
+                <span asp-validation-for="Reservation.Email" style="color:red;"></span>
+
+                <input asp-for="Reservation.Phone" placeholder="Phone" required />
+                <span asp-validation-for="Reservation.Phone" style="color:red;"></span>
+
+                <input asp-for="Reservation.Date" type="date" required />
+                <span asp-validation-for="Reservation.Date" style="color:red;"></span>
+
+                <input asp-for="Reservation.Time" type="time" required />
+                <span asp-validation-for="Reservation.Time" style="color:red;"></span>
+
+                <input asp-for="Reservation.People" type="number" placeholder="No. of People" required />
+                <span asp-validation-for="Reservation.People" style="color:red;"></span>
+
+                <!-- Dynamic Restaurants -->
+                <select asp-for="Reservation.Restaurant" required>
+                    <option value="" disabled selected>Select Restaurant</option>
+                    @if (Model.Restaurants != null && Model.Restaurants.Any())
+                    {
+                        foreach (var rest in Model.Restaurants)
+                        {
+                            <option value="@rest.Name">@rest.Name</option>
+                        }
+                    }
+                    else
+                    {
+                        <option value="" disabled>No Restaurants Found</option>
+                    }
+                </select>
+
+
+                <span asp-validation-for="Reservation.Restaurant" style="color:red;"></span>
+
+                <button type="submit" class="reserve-btn">Reserve Your Table Now</button>
+            </form>
+        </div>
+    </div>
+</section>

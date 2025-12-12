@@ -1,0 +1,94 @@
+﻿@model List<quickeats.Models.Review>
+@{
+    ViewData["Title"] = "Review Page";
+}
+
+<!-- Hero Section -->
+<section class="am-hero-section">
+    <div class="am-hero-container">
+        <h1>Discover What <span>Clients Say</span> About Us</h1>
+    </div>
+</section>
+
+<!-- Reviews Highlight Section -->
+<section class="am-highlight-section">
+    <div class="am-highlight-container">
+        <h2>Reviews From Restaurant</h2>
+        <div class="am-highlight-grid">
+            <div class="am-highlight-card">
+                <p>"Andrew was amazing. Been fighting for disability for years and he got it done with back pay in a couple months."</p>
+                <div class="am-author-name">– Jerad Brannen</div>
+            </div>
+            <div class="am-highlight-card">
+                <p>"Andrew made the process of filing my claim with the VA extremely easy. He gave me confidence to follow through."</p>
+                <div class="am-author-name">– Armando Aceves</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="am-cta-banner">
+    <div class="am-cta-container">
+        <!-- You can add CTA content here -->
+    </div>
+</section>
+
+<!-- Main Reviews -->
+<section class="am-main-reviews">
+    <div class="am-reviews-grid" id="review-container">
+        @if (Model != null && Model.Count > 0)
+        {
+            foreach (var review in Model)
+            {
+                <div class="am-highlight-card">
+                    <p>@review.Message</p>
+                    <div class="am-author-name">– @review.Name</div>
+                    @if (!string.IsNullOrEmpty(review.ImagePath))
+                    {
+                        <img src="@review.ImagePath" alt="Review Image" class="am-review-img" />
+                    }
+                </div>
+            }
+        }
+        else
+        {
+            <p style="padding: 1rem;">No reviews yet. Be the first to submit one!</p>
+        }
+    </div>
+    <div class="am-pagination" id="pagination"></div>
+</section>
+
+<!-- Submit Review Section -->
+<section class="am-review-form-section">
+    <div class="am-form-wrapper">
+        <div class="am-image-block">
+            <img src="../gallery/formback2.png" alt="Submit Review Image">
+        </div>
+
+        <div class="am-form-block">
+            <h2>Share Your Experience</h2>
+
+            <!-- TempData-based success message -->
+            @if (TempData["ReviewSuccess"] != null)
+            {
+                <div class="am-success-message">
+                    @TempData["ReviewSuccess"]
+                </div>
+            }
+
+            <form action="/Home/SubmitReview" method="post" enctype="multipart/form-data">
+                <input type="text" name="Name" class="am-input" placeholder="Your Name" required />
+
+                <textarea name="Message" class="am-textarea" rows="4" placeholder="Write your review..." required></textarea>
+
+                <label class="am-upload-label">
+                    Upload an Image:
+                    <input type="file" name="Image" accept="image/*" class="am-file-input" />
+                </label>
+
+                <button type="submit" class="am-submit-btn">Submit Review</button>
+            </form>
+        </div>
+    </div>
+</section>

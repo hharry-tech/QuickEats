@@ -1,0 +1,42 @@
+﻿@model IEnumerable<quickeats.Models.Reservation>
+@{
+    Layout = "_RestaurantLayout";
+    ViewData["Title"] = "Reservations";
+}
+
+<h2>Reservations</h2>
+
+@if (!Model.Any())
+{
+    <p>No reservations yet.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Reservation ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>People</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var res in Model)
+            {
+                <tr>
+                    <td>@res.Id</td>
+                    <td>@res.Name</td>
+                    <td>@res.Email</td>
+                    <td>@res.Phone</td>
+                    <td>@res.Date.ToString("dd MMM yyyy")</td>
+                    <td>@res.Time.ToString(@"hh\:mm")</td>
+                    <td>@res.People</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

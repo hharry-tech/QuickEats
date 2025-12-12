@@ -1,0 +1,168 @@
+﻿@{
+    ViewData["Title"] = "Restaurantmanu1 Page";
+}
+<section class="menu-page-section">
+
+    <!-- Header -->
+    <div class="menu-header">
+        <div class="menu-cover">
+            <img src="../gallery/resbackground.jpeg" alt="Restaurant Cover">
+        </div>
+        <div class="menu-info-bar">
+            <div class="menu-logo">
+                <img src="../icons/icon.png" alt="Restaurant Logo">
+            </div>
+            <div class="menu-details">
+                <h1>Spice Hut Indian Restaurant</h1>
+                <p>Ladian 144502 <span class="badge-open">OPEN</span></p>
+                <p>North Indian, Chinese, Fast Food, South Indian</p>
+                <div class="menu-extra-info">
+                    <span class="badge-time">25–35 min</span>
+                    <span class="rating">⭐ 3.1 | Ratings | Reviews</span>
+                </div>
+            </div>
+            <div class="menu-actions">
+                <button>Mark Favourite</button>
+                <button class="btn-veg">Pure Veg</button>
+                <button class="btn-offers">OFFERS</button>
+            </div>
+        </div>
+        <div class="menu-tabs">
+            <a href="#">Order Online</a>
+            <a href="../inc/gallery.html">Gallery</a>
+            <a href="#">Restaurant Info</a>
+            <a href="../inc/dintable.html">Book A Table</a>
+            <a href="#">Ratings & Reviews</a>
+        </div>
+    </div>
+
+    <!-- Content -->
+    <div class="menu-page-wrapper">
+
+        <!-- Left: Dishes -->
+        <div class="menu-left">
+
+            <!-- Recommended -->
+            <div class="menu-recommended">
+                <h2>Recommended</h2>
+                <input type="text" placeholder="Search for dishes...">
+                <div class="popular-section">
+                    <span class="badge-offer">15% Off All Items</span>
+                    <div class="popular-list">
+                        <div class="popular-card">
+                            <img src="../gallery/burger1.jpeg" alt="">
+                            <p>Burgers<br><span>1 ITEMS</span></p>
+                            <button class="btn-view">View Dishes</button>
+                        </div>
+                        <div class="popular-card">
+                            <img src="../gallery/Sandwiches1.jpeg" alt="">
+                            <p>Sandwiches<br><span>1 ITEMS</span></p>
+                            <button class="btn-view">View Dishes</button>
+                        </div>
+                        <div class="popular-card">
+                            <img src="../gallery/Soups.jpeg" alt="">
+                            <p>Soups<br><span>1 ITEMS</span></p>
+                            <button class="btn-view">View Dishes</button>
+                        </div>
+                        <div class="popular-card">
+                            <img src="../gallery/pizza2.jpeg" alt="">
+                            <p>Pizzas<br><span>1 ITEMS</span></p>
+                            <button class="btn-view">View Dishes</button>
+                        </div>
+                        <div class="popular-card">
+                            <img src="../gallery/pasta.jpg" alt="">
+                            <p>Pastas<br><span>1 ITEMS</span></p>
+                            <button class="btn-view">View Dishes</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Best Sellers -->
+            <div class="menu-best-sellers">
+                <h2>Best Sellers</h2>
+                <div class="product-grid">
+                    <div class="product-card">
+                        <img src="../gallery/Sandwiches2.jpeg" alt="">
+                        <h3>Bite Me Sandwiches</h3>
+                        <button class="btn-add">Add to Order</button>
+                    </div>
+                    <div class="product-card">
+                        <img src="../gallery/pizza3.jpeg" alt="">
+                        <h3>Famous Dave’s Bar-B</h3>
+                        <button class="btn-add">Add to Order</button>
+                    </div>
+                    <div class="product-card">
+                        <img src="../gallery/Sandwiches4.jpeg" alt="">
+                        <h3>Bite Me Sandwiches</h3>
+                        <button class="btn-add">Add to Order</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Right: Cart -->
+        <aside class="menu-cart">
+            <h3>Your Order</h3>
+            <p class="cart-items-count">ITEMS</p>
+            <ul class="cart-list">
+                <li> <span>- 1 +</span> <span></span></li>
+                <li> <span>- 1 +</span> <span></span></li>
+                <li> <span>- 1 +</span> <span></span></li>
+                <li> <span>- 1 +</span> <span></span></li>
+                <li> <span>- 1 +</span> <span></span></li>
+            </ul>
+            <div class="cart-subtotal">
+                <p>Subtotal: <strong class="cart-price"></strong></p>
+                <p class="cart-note"></p>
+                <p class="cart-savings"></p>
+            </div>
+            <button class="btn-checkout">Checkout →</button>
+        </aside>
+
+    </div>
+
+</section>
+<section class="restaurant-menu-list-section">
+
+    <!-- Category Title -->
+    <h3 class="menu-category-title">Starters <span>3 ITEMS</span></h3>
+
+    <!-- Menu Item -->
+    <div class="menu-item">
+        <img src="../gallery/" alt="Veg Spring Roll">
+        <div class="item-info">
+            <h4>Veg Spring Roll</h4>
+            <p>$314 - 12" (30 cm)</p>
+        </div>
+        <div class="item-action">
+            <button class="btn-add">ADD</button>
+        </div>
+    </div>
+
+    <!-- Menu Item -->
+    <div class="menu-item">
+        <img src="../gallery/" alt="Stuffed Mushroom">
+        <div class="item-info">
+            <h4>Stuffed Mushroom <span class="badge bestseller">BESTSELLER</span></h4>
+            <p>$600</p>
+        </div>
+        <div class="item-action">
+            <button class="btn-add">ADD</button>
+        </div>
+    </div>
+
+    <!-- Menu Item -->
+    <div class="menu-item">
+        <img src="../gallery/" alt="Honey Chilli Potato">
+        <div class="item-info">
+            <h4>Honey Chilli Potato <span class="badge veg">Pure Veg</span></h4>
+            <p>$600</p>
+        </div>
+        <div class="item-action">
+            <button class="btn-add">ADD</button>
+        </div>
+    </div>
+
+</section>

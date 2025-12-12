@@ -1,0 +1,77 @@
+﻿@model quickeats.Models.AnalyticsViewModel
+
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewBag.Title = "Analytics";
+    ViewBag.Active = "Analytics";
+}
+
+<h1>Analytics Dashboard</h1>
+
+<div class="row mt-4">
+    <div class="col-md-3">
+        <div class="card text-center bg-primary text-white p-3">
+            <h3>@Model.TotalRestaurants</h3>
+            <p>Total Restaurants</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center bg-success text-white p-3">
+            <h3>@Model.TotalDishes</h3>
+            <p>Total Dishes</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center bg-warning text-dark p-3">
+            <h3>@Model.TotalUsers</h3>
+            <p>Total Users</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center bg-danger text-white p-3">
+            <h3>@Model.TotalOrders</h3>
+            <p>Total Orders</p>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card p-3">
+            <h4>Total Revenue: ₹@Model.TotalRevenue</h4>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <h4>Latest Orders</h4>
+        <table class="table table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Restaurant</th>
+                    <th>Dish</th>
+                    <th>Quantity</th>
+                    <th>Total Price</th>
+                    <th>Order Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var order in Model.LatestOrders)
+                {
+                    <tr>
+                        <td>@order.Id</td>
+                        <td>@order.CustomerName</td>
+                        <td>@order.RestaurantName</td>
+                        <td>@order.DishName</td>
+                        <td>@order.Quantity</td>
+                        <td>₹@order.TotalPrice</td>
+                        <td>@order.OrderDate.ToString("g")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

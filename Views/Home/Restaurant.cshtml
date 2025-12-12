@@ -1,0 +1,169 @@
+﻿@model List<quickeats.Models.Restaurant>
+@{
+    ViewData["Title"] = "Restaurant Page";
+}
+
+<!-- Hero Section -->
+<section class="restaurant-hero-section">
+    <div class="restaurant-hero-content">
+        <h1>Discover Restaurants Near You</h1>
+        <p>Premium dining, exclusive deals & free delivery from 400+ cities</p>
+    </div>
+
+    <div class="search-filter-bar">
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Search restaurants, category, or location..." />
+        </div>
+        <div class="filter-box">
+            <label for="sort">Sort:</label>
+            <select id="sort">
+                <option>Recommended</option>
+                <option>Top Rated</option>
+                <option>Low to High</option>
+                <option>High to Low</option>
+            </select>
+        </div>
+    </div>
+</section>
+
+<!-- Voice Search Button -->
+<button id="voiceSearchBtn" title="Voice Search">🎤</button>
+
+<!-- AI Chat Button -->
+<button id="aiChatBtn" title="Chat with AI">🤖</button>
+
+<!-- AI Chat Modal -->
+<div id="chatModal" class="voice-modal">
+    <div class="voice-modal-content">
+        <h4>QuickEats AI Assistant</h4>
+        <div id="chatMessages" style="max-height:200px; overflow-y:auto; margin-bottom:10px;"></div>
+        <input type="text" id="chatInput" placeholder="Ask something..." />
+        <button id="sendChatBtn">Send</button>
+        <button id="closeChatModal">✖</button>
+    </div>
+</div>
+
+<!-- Listing Section -->
+<section class="restaurant-listing-section">
+    <div class="restaurant-grid" id="restaurantsList">
+        @if (Model != null && Model.Any())
+        {
+            foreach (var restaurant in Model)
+            {
+                <a href="/restaurant/@restaurant.Id" class="restaurant-card-link"
+                   data-name="@restaurant.Name"
+                   data-category="@restaurant.Category"
+                   data-location="@restaurant.Location">
+                    <div class="restaurant-card">
+                        <div class="restaurant-img-wrapper">
+                            <img src="@Url.Content(restaurant.ImagePath)" alt="@restaurant.Name" />
+                            <div class="badge gold">PRO</div>
+                            <div class="rating-badge">@restaurant.Rating ★</div>
+                        </div>
+                        <div class="restaurant-info">
+                            <h3>@restaurant.Name</h3>
+                            <p>@restaurant.Category • @restaurant.Location</p>
+                            <p class="offer-text">@restaurant.Description</p>
+                        </div>
+                    </div>
+                </a>
+            }
+        }
+        else
+        {
+            <p>No restaurants found.</p>
+        }
+    </div>
+</section>
+
+@section Scripts {
+    <script src="~/js/voiceSearch.js" asp-append-version="true"></script>
+    <script src="~/js/aiChat.js" asp-append-version="true"></script>
+
+    <script>
+        // Live search filter
+        const searchInput = document.getElementById('searchInput');
+        const restaurantCards = document.querySelectorAll('.restaurant-card-link');
+
+        if (searchInput) {
+            searchInput.addEventListener('input', () => {
+                const filter = searchInput.value.toLowerCase();
+                restaurantCards.forEach(card => {
+                    const name = card.dataset.name.toLowerCase();
+                    const category = card.dataset.category.toLowerCase();
+                    const location = card.dataset.location.toLowerCase();
+
+                    card.style.display = (name.includes(filter) || category.includes(filter) || location.includes(filter)) ? '' : 'none';
+                });
+            });
+        }
+    </script>
+
+    <style>
+        /* Floating Mic & AI Buttons */
+        #voiceSearchBtn, #aiChatBtn {
+            position: fixed;
+            bottom: 25px;
+            width: 60px;
+            height: 60px;
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 26px;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            z-index: 9999;
+        }
+
+        #voiceSearchBtn {
+            background-color: #bc906b;
+            right: 25px;
+        }
+
+            #voiceSearchBtn:hover {
+                background-color: #a77556;
+            }
+
+        #aiChatBtn {
+            background-color: #00796b;
+            right: 100px;
+        }
+
+            #aiChatBtn:hover {
+                background-color: #005f50;
+            }
+
+        /* AI Chat Modal */
+        .voice-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .voice-modal-content {
+            background: #fff;
+            padding: 30px 40px;
+            border-radius: 10px;
+            text-align: center;
+            position: relative;
+        }
+
+        #closeChatModal {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+    </style>
+}

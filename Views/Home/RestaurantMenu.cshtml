@@ -1,0 +1,308 @@
+﻿@{
+    ViewData["Title"] = "Restaurantmanu Page";
+}
+
+
+
+@model quickeats.Models.RestaurantMenuViewModel
+
+<!-- Restaurant Hero -->
+<section class="detail-hero">
+    <div class="overlay">
+        <div class="breadcrumb">
+            <a href="/">Home</a> / <a href="#">India</a> / <a href="#">@Model.Restaurant.Location</a> / @Model.Restaurant.Name
+        </div>
+        <h1>@Model.Restaurant.Name</h1>
+        <div class="address">@Model.Restaurant.Description</div>
+        <div class="status-pricing">
+            | 11am – 12midnight | ₹1,000 for two | <a href="tel:+919056779999">+91 90567 79999</a>
+        </div>
+        <div class="action-buttons">
+            <a href="https://www.google.com/maps/search/?api=1&query=@Uri.EscapeDataString(Model.Restaurant.Location)"
+               target="_blank"
+               class="btn">Direction</a>
+            <a href="#" class="btn" id="shareBtn">Share</a>
+            <a asp-controller="Home" asp-action="Review" class="btn">Reviews</a>
+            <a asp-controller="Home" asp-action="Contact" class="btn primary">Book a Table</a>
+        </div>
+    </div>
+</section>
+
+<!-- Restaurant Image -->
+<section class="restaurant-main-image" style="text-align:center; margin: 20px 0;">
+    <img src="@Url.Content(Model.Restaurant.ImagePath)" alt="@Model.Restaurant.Name" style="width:100%; height:90px;  border-radius: 8px;" />
+</section>
+
+<!-- Navigation Tabs -->
+<nav class="resto-tabs">
+    <div class="tab-container">
+        <a href="#overview" class="active">Overview</a>
+        <a href="#order-online" class="active">Order Online</a>
+        <a href="#reviews-section">Reviews</a>
+        <a href="#gallery-full" class="tab-link">Photos</a>
+        <a href="#menu" class="tab-link">Menu</a>
+    </div>
+</nav>
+<!-- Order Online Tab Content -->
+<section id="order-online" class="tab-pane-uni">
+    <h2>Order Online - @Model.Restaurant.Name</h2>
+    <div class="menu-items-uni">
+        @foreach (var dish in Model.Dishes)
+        {
+            <div class="menu-item-uni">
+                <div class="menu-item-header">
+                    <h4>@dish.Name</h4>
+                    <span>₹@dish.Price</span>
+                </div>
+                <p>@dish.Description</p>
+                <a asp-controller="Home"
+                   asp-action="Order"
+                   asp-route-dishId="@dish.Id"
+                   asp-route-restaurantId="@Model.Restaurant.Id"
+                   class="btn btn-order-uni">
+                    Order Now
+                </a>
+            </div>
+        }
+    </div>
+</section>
+<!-- Photos Tab Content -->
+<section id="gallery-full" class="tab-pane-uni" style="display:none;">
+    <h2>📸 Photos of @Model.Restaurant.Name</h2>
+
+    @if (Model.GalleryImages != null && Model.GalleryImages.Any())
+    {
+        <div class="gallery-grid">
+            @foreach (var image in Model.GalleryImages)
+            {
+                <div class="gallery-card">
+                    <img src="@Url.Content( image.ImagePath)" alt="@image.Title" />
+                    <h4>@image.Title</h4>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <p>No photos uploaded yet.</p>
+    }
+</section>
+
+<!-- Reviews Tab Content -->
+<section id="reviews-section" class="tab-pane-uni" style="display:none;">
+    <h2>Reviews for @Model.Restaurant.Name</h2>
+
+    @if (Model.Reviews != null && Model.Reviews.Any())
+    {
+        <div class="qe-reviews-list">
+            @foreach (var review in Model.Reviews)
+            {
+                <div class="qe-review-item" style="margin-bottom: 20px; border-bottom: 1px solid #ddd; padding-bottom: 10px;">
+                    <strong>@review.Name</strong> — @review.CreatedAt.ToString("dd MMM yyyy")
+                    <p>@review.Message</p>
+                    @if (!string.IsNullOrEmpty(review.ImagePath))
+                    {
+                        <img src="@Url.Content(  review.ImagePath)" alt="Review Image" style="max-width: 300px; max-height: 300px;" />
+                    }
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <p>No reviews yet. Be the first to review!</p>
+    }
+
+    <!-- Review Submission Form -->
+
+    <form method="post" asp-action="SubmitReview" asp-controller="Restaurant" enctype="multipart/form-data" class="qe-review-form">
+        <input type="hidden" name="RestaurantId" value="@Model.Restaurant.Id" />
+
+        <label>Your Name</label>
+        <input type="text" name="UserName" required />
+
+        <label>Rating (1-5)</label>
+        <select name="Rating" required>
+            <option value="">Select Rating</option>
+            @for (int i = 1; i <= 5; i++)
+            {
+                <option value="@i">@i</option>
+            }
+        </select>
+
+        <label>Comment</label>
+        <textarea name="Comment" rows="4" required></textarea>
+
+        <label>Upload Image (optional)</label>
+        <input type="file" name="Image" accept="image/*" />
+
+        <button type="submit" class="qe-btn-primary">Submit Review</button>
+    </form>
+</section>
+
+<!-- Menu Tab Content -->
+<section id="menu" class="tab-pane-uni" style="display:none;">
+    <h2>🍽️ Menu - @Model.Restaurant.Name</h2>
+
+    @if (Model.Dishes != null && Model.Dishes.Any())
+    {
+        <div class="menu-grid">
+            @foreach (var dish in Model.Dishes)
+            {
+                <div class="menu-card">
+                    <img src="@Url.Content("~/uploads/dishes/" + dish.ImagePath)" alt="@dish.Name" />
+                    <div class="menu-info">
+                        <h3>@dish.Name</h3>
+                        <p>@dish.Description</p>
+                        <span>₹@dish.Price</span>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <p>No dishes uploaded yet.</p>
+    }
+</section>
+
+<!-- Dining Offers Section (static or later dynamic) -->
+<section class="offers">
+    <h2>💰 Dining Offers</h2>
+    <div class="offer-cards">
+        <div class="offer-card"><div class="tag">PRE-BOOK</div><h4>Flat 15% OFF</h4><p><small>Today from 12PM to 11:55PM</small></p></div>
+        <div class="offer-card"><div class="tag">INSTANT</div><h4>10% OFF</h4><p><small>on bill payments</small></p></div>
+        <div class="offer-card"><div class="tag">BANK OFFER</div><h4>Up to ₹1200 OFF</h4><p><small>with select Credit Cards</small></p></div>
+    </div>
+</section>
+
+<!-- Dynamic Dishes Section -->
+<section class="top-dishes">
+    <h2>🔥 Most Sold Dishes</h2>
+    <div class="dishes-grid">
+        @foreach (var dish in Model.Dishes)
+        {
+            <div class="dish-card">
+                <img src="@Url.Content(dish.ImagePath)" alt="@dish.Name" />
+                <div class="dish-info">
+                    <h3>@dish.Name</h3>
+                    <p>₹@dish.Price</p>
+                    <p style="font-size: 14px;">@dish.Description</p>
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+<!-- Featured Restaurants (static placeholder) -->
+@if (Model.FeaturedRestaurants != null && Model.FeaturedRestaurants.Any())
+{
+    <section class="featured-restaurants">
+        <h2>🍽️ Featured Restaurants</h2>
+        <div class="featured-grid">
+            @foreach (var featured in Model.FeaturedRestaurants)
+            {
+                <a asp-controller="Home" asp-action="RestaurantDetails" asp-route-id="@featured.Id" class="featured-card-link">
+                    <div class="featured-card">
+                        <img src="@Url.Content((featured.ImagePath ?? "default.jpg"))" alt="@featured.Name" />
+                        <div class="featured-info">
+                            <h3>@featured.Name</h3>
+                        </div>
+                    </div>
+                </a>
+            }
+        </div>
+    </section>
+}
+
+
+
+<!-- Additional Info -->
+<section id="more-info" class="more-info">
+    <h2>ℹ️ More Info</h2>
+    <ul>
+        <li>✅ Family Friendly</li>
+        <li>✅ Lunch / Dinner</li>
+        <li>✅ Takeaway Available</li>
+        <li>✅ Indoor Seating</li>
+    </ul>
+</section>
+<script>
+    const tabs = document.querySelectorAll('.tab-container a');
+    const sections = document.querySelectorAll('.tab-pane-uni');
+
+    // Target the offers and dishes sections
+    const diningOffers = document.querySelector('.offers');
+    const mostSoldDishes = document.querySelector('.top-dishes');
+
+    tabs.forEach(tab => {
+        tab.addEventListener('click', e => {
+            e.preventDefault();
+
+            // Remove active class on all tabs
+            tabs.forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+
+            // Hide all tab-pane sections
+            sections.forEach(section => section.style.display = 'none');
+
+            // Get target section ID
+            const targetId = tab.getAttribute('href').substring(1);
+            const targetSection = document.getElementById(targetId);
+            if (targetSection) {
+                targetSection.style.display = 'block';
+            }
+
+            // ✅ THIS IS WHERE YOU PUT IT:
+            if (targetId === 'order-online') {
+                if (diningOffers) diningOffers.style.display = 'none';
+                if (mostSoldDishes) mostSoldDishes.style.display = 'none';
+            } else {
+                if (diningOffers) diningOffers.style.display = 'block';
+                if (mostSoldDishes) mostSoldDishes.style.display = 'block';
+            }
+        });
+    });
+
+    // Trigger default active tab on load
+    document.querySelector('.tab-container a.active').click();
+</script>
+<script>
+    document.getElementById('shareBtn').addEventListener('click', function(e) {
+      e.preventDefault();
+
+      if (navigator.share) {
+        navigator.share({
+          title: document.title,
+          url: window.location.href
+        }).catch(console.error);
+      } else {
+        // fallback: copy link to clipboard
+        navigator.clipboard.writeText(window.location.href).then(() => {
+          alert('Page URL copied to clipboard!');
+        }, () => {
+          alert('Could not copy URL.');
+        });
+      }
+    });
+</script>
+<script>
+    const tabLinks = document.querySelectorAll('.tab-link');
+    const tabPanes = document.querySelectorAll('.tab-pane-uni');
+
+    tabLinks.forEach(link => {
+        link.addEventListener('click', e => {
+            e.preventDefault();
+            const target = link.getAttribute('href'); // e.g. "#gallery-full"
+
+            // hide all panes
+            tabPanes.forEach(pane => pane.style.display = 'none');
+
+            // show target pane
+            const paneToShow = document.querySelector(target);
+            if (paneToShow) {
+                paneToShow.style.display = 'block';
+            }
+        });
+    });
+</script>

@@ -1,0 +1,58 @@
+﻿@model quickeats.Models.AnalyticsViewModel
+@{
+    Layout = "_RestaurantLayout";
+    ViewData["Title"] = "Analytics";
+}
+
+<h2>Analytics</h2>
+
+<div class="analytics-cards">
+    <div class="card">
+        <h3>Total Dishes</h3>
+        <p>@Model.TotalDishes</p>
+    </div>
+    <div class="card">
+        <h3>Total Orders</h3>
+        <p>@Model.TotalOrders</p>
+    </div>
+    <div class="card">
+        <h3>Total Revenue</h3>
+        <p>₹@Model.TotalRevenue</p>
+    </div>
+    <div class="card">
+        <h3>Total Customers</h3>
+        <p>@Model.TotalUsers</p>
+    </div>
+</div>
+
+<h3>Latest Orders</h3>
+@if (Model.LatestOrders.Any())
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Email</th>
+                <th>Total</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var order in Model.LatestOrders)
+            {
+                <tr>
+                    <td>@order.Id</td>
+                    <td>@order.CustomerName</td>
+                    <td>@order.Email</td>
+                    <td>₹@order.TotalPrice</td>
+                    <td>@order.OrderDate.ToString("dd MMM yyyy HH:mm")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>No recent orders.</p>
+}

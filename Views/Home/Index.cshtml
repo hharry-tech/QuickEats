@@ -1,0 +1,157 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+<section class="hero">
+    <div class="hero-text">
+        <h2 class="fade-in">Welcome To</h2>
+        <h1 class="slide-up">Quick Eats</h1>
+        <h1 class="slide-up delay">Find your Best Restaurant</h1>
+        <p class="fade-in delay2">You Stay At Home We Deliver! Your Food</p>
+        <a asp-controller="Home" asp-action="Restaurant" class="btn-order">ORDER NOW</a>
+    </div>
+    <img src="~/gallery/delivery-boyhome.png" alt="Delivery Boy" class="delivery-animation">
+
+</section>
+<!-- Featured Restaurants -->
+<section class="featured">
+    <div class="container">
+        <h2><em>Popular Restaurants Near You</em></h2>
+
+        <div class="restaurant-cards">
+            @foreach (var restaurant in Model)
+            {
+                <div class="card">
+                    <div class="card-image">
+                        <img src="@Url.Content("" + (restaurant.ImagePath ?? "gallery/default.jpg"))" alt="@restaurant.Name" />
+                    </div>
+                    <div class="card-body">
+                        <p class="restaurant-name">@restaurant.Name</p>
+                        <h3 class="restaurant-category">@restaurant.Category</h3>
+                        <a asp-controller="Home" asp-action="RestaurantDetails" asp-route-id="@restaurant.Id" class="btn">View Restaurant</a>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <!-- Correctly placed outside restaurant-cards -->
+        <div class="see-all-container">
+            <a asp-controller="Home" asp-action="Restaurant" class="see-all-btn">See All Restaurants →</a>
+        </div>
+    </div>
+</section>
+
+
+<!-- our story -->
+<section class="our-story">
+    <div class="story-container">
+        <div class="text-area">
+            <h2><span>Discover</span> Our Story</h2>
+            <hr class="divider" />
+            <p>
+                At Quick Eats, we’re more than just a food delivery service — we’re a movement to make food faster, fresher, and friendlier.
+                Born out of a passion for good food and a love for technology,our journey began with a simple idea: to connect people with their
+                favorite meals in the quickest, most reliable way possible.
+            </p>
+            <div class="counters">
+                <div><h3>10+</h3><p>Restaurants</p></div>
+                <div><h3>40+</h3><p>Food Items</p></div>
+                <div><h3>15+</h3><p>delivery agent</p></div>
+            </div>
+        </div>
+        <div class="image-area">
+            <div class="img img1"><img src="gallery/storyimage1.jpeg" alt="Burger" /></div>
+            <div class="img img2"><img src="gallery/storyimage2.jpeg" alt="Steak" /></div>
+            <div class="img img3"><img src="gallery/storyimage3.jpeg" alt="Pasta" /></div>
+        </div>
+    </div>
+</section>
+<!-- Customer Reviews Section -->
+<section class="reviews-section">
+    <div class="container">
+        <h2 class="section-title"><span>What</span> Our Customers Say</h2>
+        <div class="reviews-wrapper">
+
+            <!-- Review 1 -->
+            <div class="review-card">
+                <p>"Absolutely delicious! The butter chicken was rich and flavorful. Can't wait to order again!"</p>
+                <h4>- Priya Sharma</h4>
+            </div>
+
+            <!-- Review 2 -->
+            <div class="review-card">
+                <p>"Excellent service and the food was piping hot and fresh. Loved the naan and curry combo!"</p>
+                <h4>- Arjun Patel</h4>
+            </div>
+
+            <!-- Review 3 -->
+            <div class="review-card">
+                <p>"Top-notch quality! Fast delivery, and the presentation was amazing. Highly recommend."</p>
+                <h4>- Sarah Lee</h4>
+            </div>
+
+        </div>
+    </div>
+</section>
+<!--new section-->
+<section class="feature-section-wrapper">
+    <h2 class="feature-section-title">Features Never Stop</h2>
+    <div class="dividerr"></div>
+    <div class="feature-items-grid">
+        <div class="feature-item-box">
+            <img src="icons/icon-translate.svg" alt="Multilingual Support" />
+            <h3 class="feature-item-title">Multilingual Support</h3>
+            <p class="feature-item-text">
+                Full WPML compatibility and RTL support allow you to create a powerful multilanguage website.
+            </p>
+        </div>
+        <div class="feature-item-box">
+            <img src="icons/icon-cookie.svg" alt="Cookie Notice" />
+            <h3 class="feature-item-title">Cookie Notice</h3>
+            <p class="feature-item-text">
+                Comply with EU GDPR cookie law and CCPA regulations by informing visitors that your site uses cookies.
+            </p>
+        </div>
+        <div class="feature-item-box">
+            <img src="icons/icon-gdpr.svg" alt="GDPR Compliance" />
+            <h3 class="feature-item-title">GDPR Compliance</h3>
+            <p class="feature-item-text">
+                Make your site GDPR compliant with privacy checkboxes, cookie pop-ups, and WordPress built-in tools.
+            </p>
+        </div>
+        <div class="feature-item-box">
+            <img src="icons/icon-theme.svg" alt="Flexible Theme Options" />
+            <h3 class="feature-item-title">Flexible Theme Options</h3>
+            <p class="feature-item-text">
+                Customize every aspect of your site in theme options without touching code.
+            </p>
+        </div>
+        <div class="feature-item-box">
+            <img src="icons/icon-docs.svg" alt="Detailed Docs" />
+            <h3 class="feature-item-title">Detailed Docs</h3>
+            <p class="feature-item-text">
+                Online documentation helps you discover features and use the product efficiently.
+            </p>
+        </div>
+        <div class="feature-item-box">
+            <img src="icons/icon-support.svg" alt="Excellent Support" />
+            <h3 class="feature-item-title">Excellent Support</h3>
+            <p class="feature-item-text">
+                Our qualified tech support team is your advantage. Save your time and effort.
+            </p>
+        </div>
+        <div class="feature-item-box">
+            <img src="icons/icon-updates.svg" alt="Lifetime Updates" />
+            <h3 class="feature-item-title">Lifetime Updates</h3>
+            <p class="feature-item-text">
+                Update skins or plugins automatically through the admin dashboard.
+            </p>
+        </div>
+        <div class="feature-item-box">
+            <img src="icons/icon-author.svg" alt="Power Elite Author" />
+            <h3 class="feature-item-title">Power Elite Author</h3>
+            <p class="feature-item-text">
+                Created by a Power Elite author, the theme meets top standards of quality and service.
+            </p>
+        </div>
+    </div>
+</section>

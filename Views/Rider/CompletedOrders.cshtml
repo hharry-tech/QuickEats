@@ -1,0 +1,43 @@
+﻿@{
+    Layout = "_RiderLayout";
+    ViewData["Title"] = "Completed Orders";
+    ViewData["ActivePage"] = "CompletedOrders";
+}
+
+<h2>Completed Orders</h2>
+<p>All orders you have successfully delivered.</p>
+
+<table class="table table-striped table-bordered mt-3">
+    <thead class="table-dark">
+        <tr>
+            <th>Order ID</th>
+            <th>Customer Name</th>
+            <th>Restaurant</th>
+            <th>Delivery Address</th>
+            <th>Total Amount</th>
+            <th>Delivered At</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null)
+        {
+            foreach (var order in Model)
+            {
+                <tr>
+                    <td>@order.Id</td>
+                    <td>@order.CustomerName</td>
+                    <td>@order.RestaurantName</td>
+                    <td>@order.DeliveryAddress</td>
+                    <td>@order.Total.ToString("C")</td>
+                    <td>@order.DeliveredAt?.ToString("dd MMM yyyy HH:mm")</td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="6" class="text-center">No completed orders yet.</td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,48 @@
+﻿@model quickeats.Models.BlogDetailViewModel
+
+<section class="blog-detail-page">
+
+    <!-- Blog Header -->
+    <div class="blog-header">
+        <h1>Our Blogs</h1>
+    </div>
+
+    <div class="blog-content-wrapper">
+
+        <!-- Left Content -->
+        <div class="blog-content-left">
+            <img src="@Model.Blog.ImagePath" alt="Blog Main Image" class="blog-main-img">
+
+            <h2 class="blog-title">@Model.Blog.Title</h2>
+
+            <p class="blog-meta">
+                Posted on @Model.Blog.CreatedAt.ToString("MMMM dd, yyyy") &nbsp;/&nbsp;
+                By @(string.IsNullOrEmpty(Model.Blog.Author) ? "Admin" : Model.Blog.Author) &nbsp;/&nbsp;
+                No Comment
+            </p>
+
+            <div class="blog-text">
+                @Html.Raw(Model.Blog.Content)
+            </div>
+        </div>
+
+        <!-- Sidebar - Popular Posts -->
+        <div class="sidebar-popular-posts">
+            <h3>Popular Posts</h3>
+
+            @foreach (var post in Model.PopularBlogs)
+            {
+                <div class="popular-post">
+                    <a asp-action="DetailBlog" asp-route-id="@post.BlogId" class="popular-post-link">
+                        <img src="@post.ImagePath" alt="@post.Title">
+                        <div>
+                            <p class="popular-title">@post.Title</p>
+                            <p class="popular-meta">@post.CreatedAt.ToString("MMMM dd, yyyy")</p>
+                            <span class="popular-btn">Read More</span>
+                        </div>
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</section>

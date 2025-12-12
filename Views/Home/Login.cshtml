@@ -1,0 +1,57 @@
+﻿@model quickeats.Models.LoginPageViewModel
+@{
+    ViewData["Title"] = "Login Page";
+    var loginError = TempData["LoginError"] as string;
+    var signUpError = TempData["SignUpError"] as string;
+}
+
+<section class="auth-section">
+    <div class="auth-wrapper">
+        <!-- Side Image -->
+        <div class="auth-image">
+            <img src="~/gallery/loginimg.jpeg" alt="Food image">
+        </div>
+
+        <!-- Forms -->
+        <div class="auth-boxes">
+
+            <!-- Login Form -->
+            <div class="auth-box">
+                <h2>Login</h2>
+                @if (!string.IsNullOrEmpty(loginError))
+                {
+                    <p style="color:red;">@loginError</p>
+                }
+                <form asp-action="Login" method="post">
+                    <input asp-for="LoginEmail" placeholder="Email" />
+                    <input asp-for="LoginPassword" type="password" placeholder="Password" />
+                    <button type="submit" class="auth-button">LOGIN</button>
+                </form>
+                <p class="switch-text">Don't have an account? <a href="#">Sign up</a></p>
+            </div>
+
+            <!-- Sign Up Form -->
+            <div class="auth-box">
+                <h2>Sign Up</h2>
+                @if (!string.IsNullOrEmpty(signUpError))
+                {
+                    <p style="color:red;">@signUpError</p>
+                }
+                <form asp-action="SignUp" method="post">
+                    <input asp-for="FullName" placeholder="Full Name" />
+                    <input asp-for="SignUpEmail" placeholder="Email" />
+                    <input asp-for="SignUpPassword" type="password" placeholder="Password" />
+                    <button type="submit" class="auth-button">SIGN UP</button>
+                </form>
+                <p class="switch-text">Already have an account? <a href="#">Login</a></p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

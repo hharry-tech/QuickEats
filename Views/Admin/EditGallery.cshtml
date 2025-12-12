@@ -1,0 +1,56 @@
+﻿@model quickeats.Models.Gallery
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewBag.Title = "Edit Gallery";
+    var restaurants = ViewBag.Restaurants as List<quickeats.Models.Restaurant>;
+}
+
+<h2>Edit Gallery</h2>
+
+<form asp-action="EditGallery" method="post" enctype="multipart/form-data">
+    <input type="hidden" asp-for="Id" />
+
+    <div>
+        <label asp-for="Title"></label>
+        <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label>Select Restaurant:</label>
+        <select asp-for="RestaurantId" class="form-control">
+            <option value="">-- Select --</option>
+            @if (restaurants != null)
+            {
+                foreach (var r in restaurants)
+                {
+                    <option value="@r.Id" selected="@(r.Id == Model.RestaurantId ? "selected" : null)">
+                        @r.Name
+                    </option>
+                }
+            }
+        </select>
+        <span asp-validation-for="RestaurantId" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label>Current Image:</label><br />
+        @if (!string.IsNullOrEmpty(Model.ImagePath))
+        {
+            <img src="~/images/gallery/@Model.ImagePath" alt="@Model.Title" width="150" />
+        }
+    </div>
+
+    <div>
+        <label>Upload New Image:</label>
+        <input type="file" name="Image" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-3">Update Gallery</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

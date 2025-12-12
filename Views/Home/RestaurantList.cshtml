@@ -1,0 +1,68 @@
+﻿@model List<quickeats.Models.Restaurant>
+
+<h2>Search Results</h2>
+
+@if (Model != null && Model.Any())
+{
+    <div class="restaurant-grid">
+        @foreach (var restaurant in Model)
+        {
+            <a href="@Url.Action("RestaurantDetails", "Home", new { id = restaurant.Id })" class="restaurant-card-link">
+                <div class="restaurant-card">
+                    @if (!string.IsNullOrEmpty(restaurant.ImagePath))
+                    {
+                        <img src="@Url.Content("/uploads/" + restaurant.ImagePath)" alt="@restaurant.Name" class="restaurant-img" />
+                    }
+                    <h3>@restaurant.Name</h3>
+                    <p><strong>Location:</strong> @restaurant.Location</p>
+                    <p><strong>Category:</strong> @restaurant.Category</p>
+                    @if (!string.IsNullOrEmpty(restaurant.Description))
+                    {
+                        <p>@restaurant.Description</p>
+                    }
+                    <p><strong>Rating:</strong> @restaurant.Rating ⭐</p>
+                    <p><strong>Starting Price:</strong> ₹@restaurant.Price</p>
+                </div>
+            </a>
+        }
+    </div>
+}
+else
+{
+    <p>No restaurants found for your search.</p>
+}
+
+<style>
+    .restaurant-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 20px;
+    }
+
+    .restaurant-card-link {
+        text-decoration: none;
+        color: inherit;
+    }
+
+    .restaurant-card {
+        padding: 15px;
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        background-color: #f8f8f8;
+        text-align: center;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+        .restaurant-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+    .restaurant-img {
+        width: 100%;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 10px;
+        margin-bottom: 10px;
+    }
+</style>

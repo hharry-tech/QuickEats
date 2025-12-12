@@ -1,0 +1,101 @@
+﻿@{
+    Layout = null;
+    ViewData["Title"] = "Rider Login";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>@ViewData["Title"] - QuickEats</title>
+    <link rel="stylesheet" href="~/css/rider-login.css" />
+<style>
+        /* rider-login.css */
+
+        body.rider-login-body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to right, #1c92d2, #f2fcfe);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .rider-login-container {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 40px 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            width: 350px;
+            max-width: 90%;
+            text-align: center;
+        }
+
+            .rider-login-container h2 {
+                margin-bottom: 25px;
+                font-size: 28px;
+                color: #1c92d2;
+            }
+
+            .rider-login-container p.text-danger {
+                color: #d9534f;
+                margin-bottom: 15px;
+                font-weight: 600;
+            }
+
+        .rider-login-form {
+            display: flex;
+            flex-direction: column;
+        }
+
+            .rider-login-form input[type="email"],
+            .rider-login-form input[type="password"] {
+                padding: 12px 15px;
+                margin-bottom: 20px;
+                border: 1px solid #ccc;
+                border-radius: 8px;
+                font-size: 16px;
+                transition: border 0.3s;
+            }
+
+                .rider-login-form input[type="email"]:focus,
+                .rider-login-form input[type="password"]:focus {
+                    border-color: #1c92d2;
+                    outline: none;
+                }
+
+            .rider-login-form button {
+                padding: 12px 15px;
+                background-color: #1c92d2;
+                color: white;
+                font-size: 16px;
+                border: none;
+                border-radius: 8px;
+                cursor: pointer;
+                transition: background 0.3s;
+            }
+
+                .rider-login-form button:hover {
+                    background-color: #0d6efd;
+                }
+    </style>
+</head>
+<body class="rider-login-body">
+    <div class="rider-login-container">
+        <h2>Rider Login</h2>
+
+        @if (ViewBag.LoginError != null)
+        {
+            <p class="text-danger">@ViewBag.LoginError</p>
+        }
+
+        <form asp-action="Login" method="post" class="rider-login-form">
+            <input type="email" name="email" placeholder="Email" required />
+            <input type="password" name="password" placeholder="Password" required />
+            <button type="submit">Login</button>
+        </form>
+    </div>
+</body>
+</html>

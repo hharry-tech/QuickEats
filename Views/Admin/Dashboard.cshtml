@@ -1,0 +1,42 @@
+﻿@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewBag.Title = "Admin Dashboard";
+    ViewBag.Active = "Dashboard";
+}
+
+<div class="dashboard-header">
+    <h1>Admin Dashboard</h1>
+</div>
+
+<section class="stats-cards">
+    <div class="card">
+        <i class="fas fa-store"></i>
+        <h3>Total Restaurants</h3>
+        <strong id="total-restaurants">@ViewBag.TotalRestaurants</strong>
+    </div>
+    <div class="card">
+        <i class="fas fa-utensils"></i>
+        <h3>Dishes</h3>
+        <strong id="total-dishes">@ViewBag.TotalDishes</strong>
+    </div>
+    <div class="card">
+        <i class="fas fa-box"></i>
+        <h3>Orders Today</h3>
+        <strong id="orders-today">@ViewBag.OrdersToday</strong>
+    </div>
+    <div class="card">
+        <i class="fas fa-calendar-check"></i>
+        <h3>Reservations</h3>
+        <strong id="reservations">@ViewBag.Reservations</strong>
+    </div>
+    <div class="card">
+        <i class="fas fa-users"></i>
+        <h3>Total Users</h3>
+        <strong id="total-users">@ViewBag.TotalUsers</strong>
+    </div>
+    <div class="card">
+        <i class="fas fa-ticket-alt"></i>
+        <h3>Active Coupons</h3>
+        <strong id="total-coupons">@ViewBag.TotalCoupons</strong>
+    </div>
+</section>

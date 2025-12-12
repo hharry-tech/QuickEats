@@ -1,0 +1,28 @@
+﻿@model quickeats.Models.Gallery
+@{
+    Layout = "_RestaurantLayout";
+    ViewData["Title"] = "Edit Gallery Image";
+}
+
+<h2>Edit Gallery Image</h2>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+<p>Current Image:</p>
+<img src="@Model.ImagePath" width="200" style="margin-bottom:10px;" />
+
+<form asp-action="EditGallery" asp-route-id="@Model.Id" method="post" enctype="multipart/form-data">
+    <div class="form-group">
+        <label>Upload New Image</label>
+        <input type="file" name="newImage" class="form-control" required />
+    </div>
+    <button type="submit" class="btn btn-success mt-2">Update Image</button>
+    <a asp-action="ManageGallery" class="btn btn-secondary mt-2">Back</a>
+</form>

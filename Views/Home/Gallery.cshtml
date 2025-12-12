@@ -1,0 +1,59 @@
+﻿@{
+    ViewData["Title"] = "Gallery Page";
+}
+<section class="hero">
+    <div class="hero-text">
+        <h2 class="fade-in">Welcome To</h2>
+        <h1 class="slide-up">Quick Eats</h1>
+        <h1 class="slide-up delay">Find your Best Restaurant</h1>
+        <p class="fade-in delay2">You Stay At Home We Deliver! Your Food</p>
+        <a asp-controller="Home" asp-action="Restaurant" class="btn-order">ORDER NOW</a>
+    </div>
+    <img src="~/gallery/delivery-boyhome.png" alt="Delivery Boy" class="delivery-animation">
+
+</section>
+<!--gallery section-->
+<section class="gallery-modern">
+    <!-- Left Text Block -->
+    <div class="gallery-text">
+        <div class="gallery-text-content">
+            <h2>The Food From<br><span>OUR PARTNERS</span></h2>
+            <p>
+                Discover a handpicked selection of dishes crafted with seasonal ingredients and timeless recipes.
+                Our gallery offers a taste of what’s to come – vibrant, flavorful, and unforgettable.
+            </p>
+            <a asp-controller="Home" asp-action="Login" class="gallery-btn">ORDER NOW</a>
+        </div>
+    </div>
+
+    <!-- Right Masonry Image Grid -->
+    <div class="gallery-images">
+        <div class="gallery-item tall"><img src="../gallery/chaat alu.jpeg" alt="Food Image 1" /></div>
+        <div class="gallery-item wide"><img src="../gallery/indiancuisine.jpg" alt="Food Image 2" /></div>
+        <div class="gallery-item"><img src="../gallery/Pastas.jpeg" alt="Food Image 3" /></div>
+        <div class="gallery-item tall"><img src="../gallery/Soups1.jpeg" alt="Food Image 4" /></div>
+        <div class="gallery-item wide"><img src="../gallery/DONAIRS.jpg" alt="Food Image 5" /></div>
+    </div>
+</section>
+<div class="divider"></div>
+<section class="black-gallery">
+    <!-- Left Masonry Image Grid -->
+    <div class="black-gallery-images">
+        <div class="black-gallery-item tall"><img src="../gallery/newburger.jpeg" alt="Dish 1" /></div>
+        <div class="black-gallery-item wide"><img src="../gallery/breadmeat.jpg" alt="Dish 2" /></div>
+        <div class="black-gallery-item"><img src="../gallery/pizza2.jpeg" alt="Dish 3" /></div>
+        <div class="black-gallery-item tall"><img src="../gallery/pizza4.jpeg" alt="Dish 4" /></div>
+        <div class="black-gallery-item wide"><img src="../gallery/Sandwiches2.jpeg" alt="Dish 5" /></div>
+        <div class="black-gallery-item"><img src="../gallery/Sushi.jpeg" alt="Dish 6" /></div>
+        <div class="black-gallery-item"><img src="../gallery/Sandwiches4.jpeg" alt="Dish 6" /></div>
+    </div>
+
+    <!-- Right Text Block -->
+    <div class="black-gallery-text">
+        <div class="black-gallery-text-inner">
+            <h2>Savor <br><span>Authentic Taste</span></h2>
+            <p>Indulge in a handpicked selection of gourmet dishes, crafted with seasonal ingredients and bold flavors.</p>
+            <a asp-controller="Home" asp-action="Restaurant" class="black-gallery-btn">Explore Menu</a>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,102 @@
+﻿@{
+    ViewData["Title"] = "Cart Page";
+}
+<div class="page-header">
+    <div class="header-content">
+        <h1>🛒 Your Cart</h1>
+    </div>
+</div>
+<div class="container">
+    <div class="cart-section" id="cart-container"></div>
+    <div class="main-flex">
+        <div class="summary-section">
+            <div class="summary-row"><span>Item total</span> <span>₹<span id="item-total">0</span></span></div>
+            <div class="summary-row"><span>Packaging</span> <span>₹20</span></div>
+            <div class="summary-row"><span>GST</span> <span>₹<span id="gst">0</span></span></div>
+            <div class="summary-row"><span>Delivery</span> <span>₹35</span></div>
+            <div class="summary-row">
+                <span>Tip</span>
+                <input type="number" id="tip-input" value="0" min="0" oninput="renderCart()" style="width: 80px; padding: 4px; border: 1px solid #ccc; border-radius: 4px;" />
+            </div>
+            <div class="summary-row"><span>Coupon discount</span> <span style="color:green">−₹<span id="discount">0</span></span></div>
+            <hr>
+            <div class="summary-row"><span>To Pay</span> <span>₹<span id="total-pay">0</span></span></div>
+        </div>
+
+        <div class="delivery-box">
+            <label>Delivery Option</label>
+            <select id="delivery-type" onchange="toggleScheduleBox()">
+                <option value="asap">ASAP</option>
+                <option value="schedule">Schedule</option>
+            </select>
+            <div id="schedule-time" style="display:none;margin-top:10px">
+                <label>Choose Time</label>
+                <input type="datetime-local" id="schedule-input" />
+            </div>
+            <label style="margin-top:1rem">Instructions</label>
+            <input type="text" id="delivery-note" placeholder="Leave at door..." />
+            <label>Phone</label>
+            <input type="text" id="contact-number" placeholder="Phone number" />
+            <button class="pay-btn" onclick="confirmPayment()">PAY ₹<span id="pay-now">0</span></button>
+        </div>
+    </div>
+</div>
+
+<script>
+    let cart = [
+      { restaurant: "Cafe Goodluck", items: [ { id: 1, name: "Veg Biryani", price: 150, qty: 1, note: "" } ] }
+    ];
+    let coupon = { code: '', discount: 0 };
+
+    function renderCart() {
+      let container = document.getElementById('cart-container');
+      container.innerHTML = '<div class="cart-header">Tray</div>';
+      let total = 0;
+      cart.forEach(group => {
+        let rDiv = document.createElement('div');
+        rDiv.innerHTML = `<strong>${group.restaurant}</strong>`;
+        group.items.forEach(item => {
+          total += item.qty * item.price;
+          rDiv.innerHTML += `<div class='item'><div class='item-info'><h4>${item.name}</h4><div class='qty-controls'><button onclick='updateQty(${item.id}, -1)'>-</button><span>${item.qty}</span><button onclick='updateQty(${item.id}, 1)'>+</button></div></div><div>₹${item.price * item.qty}</div></div>`;
+        });
+        container.appendChild(rDiv);
+      });
+      let gst = Math.round(total * 0.1);
+      let tip = parseInt(document.getElementById('tip-input').value) || 0;
+      let discount = coupon.discount || 0;
+      let grand = total + 20 + 35 + gst + tip - discount;
+
+      document.getElementById('item-total').textContent = total;
+      document.getElementById('gst').textContent = gst;
+      document.getElementById('total-pay').textContent = grand;
+      document.getElementById('pay-now').textContent = grand;
+      document.getElementById('discount').textContent = discount;
+    }
+
+    function updateQty(id, delta) {
+      cart.forEach(g => g.items.forEach(item => {
+        if (item.id === id) item.qty = Math.max(0, item.qty + delta);
+      }));
+      cart = cart.map(g => ({...g, items: g.items.filter(i => i.qty > 0)})).filter(g => g.items.length);
+      renderCart();
+    }
+
+    function toggleScheduleBox() {
+      const v = document.getElementById('delivery-type').value;
+      document.getElementById('schedule-time').style.display = (v === 'schedule') ? 'block' : 'none';
+    }
+
+    function confirmPayment() {
+      const contact = document.getElementById("contact-number").value.trim();
+      const type = document.getElementById("delivery-type").value;
+      const note = document.getElementById("delivery-note").value;
+      const time = document.getElementById("schedule-input").value;
+
+      if (contact.length < 10) return alert("Enter valid phone number");
+      if (type === "schedule" && !time) return alert("Please select delivery time");
+
+      alert(`Order Confirmed!\nDelivery: ${type}\nNote: ${note}\nPhone: ${contact}`);
+    }
+
+    renderCart();
+</script>

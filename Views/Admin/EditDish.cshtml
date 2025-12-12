@@ -1,0 +1,81 @@
+﻿@model quickeats.Models.Dish
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewBag.Title = "Edit Dish";
+    ViewBag.Active = "ViewDishes";
+    var restaurantList = ViewBag.RestaurantList as List<SelectListItem>;
+}
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+<main class="main-content">
+    <h1>Edit Dish</h1>
+
+    <form asp-action="EditDish" method="post" enctype="multipart/form-data">
+        <input type="hidden" asp-for="Id" />
+
+        <div>
+            <label asp-for="Name"></label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div>
+            <label asp-for="RestaurantId">Select Restaurant:</label>
+            <select asp-for="RestaurantId" class="form-control">
+                <option value="">-- Select Restaurant --</option>
+                @if (restaurantList != null)
+                {
+                    foreach (var restaurant in restaurantList)
+                    {
+                        <option value="@restaurant.Value" selected="@(restaurant.Value == Model.RestaurantId.ToString() ? "selected" : null)">
+                            @restaurant.Text
+                        </option>
+                    }
+                }
+            </select>
+        </div>
+
+        <div>
+            <label asp-for="Category"></label>
+            <input asp-for="Category" class="form-control" />
+            <span asp-validation-for="Category" class="text-danger"></span>
+        </div>
+
+        <div>
+            <label asp-for="Price"></label>
+            <input asp-for="Price" class="form-control" step="0.01" />
+            <span asp-validation-for="Price" class="text-danger"></span>
+        </div>
+
+        <div>
+            <label>Current Image:</label><br />
+            @if (!string.IsNullOrEmpty(Model.ImagePath))
+            {
+                <img src="@Model.ImagePath" alt="Dish Image" width="150" />
+            }
+        </div>
+
+        <div>
+            <label for="Dish_Image">Upload New Image:</label>
+            <input type="file" name="Dish_Image" class="form-control" accept="image/*" />
+        </div>
+
+        <div>
+            <label asp-for="Description"></label>
+            <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary mt-3">Update Dish</button>
+    </form>
+</main>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

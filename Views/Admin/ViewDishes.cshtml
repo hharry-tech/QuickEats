@@ -1,0 +1,51 @@
+﻿@model List<quickeats.Models.Dish>
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewBag.Title = "View Dishes";
+}
+
+<h2>Dishes</h2>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+<table class="admin-table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Restaurant</th> <!-- Use Restaurant.Name -->
+            <th>Category</th>
+            <th>Price</th>
+            <th>Image</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var d in Model)
+        {
+            <tr>
+                <td>@d.Id</td>
+                <td>@d.Name</td>
+                <td>@d.Restaurant?.Name</td> <!-- Corrected -->
+                <td>@d.Category</td>
+                <td>@d.Price</td>
+                <td>
+                    @if (!string.IsNullOrEmpty(d.ImagePath))
+                    {
+                        <img src="@d.ImagePath" alt="@d.Name" width="60" />
+                    }
+                </td>
+                <td>
+                    <a href="@Url.Action("EditDish", "Admin", new { id = d.Id })" class="btn btn-edit">Edit</a>
+                    <form asp-action="DeleteDish" method="post" style="display:inline;">
+                        <input type="hidden" name="id" value="@d.Id" />
+                        <button type="submit" class="btn btn-delete" onclick="return confirm('Are you sure?')">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

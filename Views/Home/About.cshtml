@@ -1,0 +1,102 @@
+﻿@{
+    ViewData["Title"] = "About Page";
+}
+<section class="hero">
+    <div class="hero-text">
+        <h2 class="fade-in">Welcome To</h2>
+        <h1 class="slide-up">Quick Eats</h1>
+        <h1 class="slide-up delay">Find your Best Restaurant</h1>
+        <p class="fade-in delay2">You Stay At Home We Deliver! Your Food</p>
+        <a asp-controller="Home" asp-action="Restaurant" class="btn-order">ORDER NOW</a>
+    </div>
+    <img src="~/gallery/delivery-boyhome.png" alt="Delivery Boy" class="delivery-animation">
+
+</section>
+<!--about us-->
+<section class="our-story-section">
+    <div class="story-container">
+        <div class="story-images">
+            <img src="../gallery/story2.jpeg" alt="Burger and Fries" class="story-img img1">
+            <img src="../gallery/blog1.jpg" alt="Dining Interior" class="story-img img2">
+            <img src="../gallery/story3.jpeg" alt="Table Setting" class="story-img img3">
+        </div>
+
+        <div class="story-text">
+            <h2>Our <span>Story</span></h2>
+            <p>
+                Welcome to Quick Eats – a humble tribute to authentic Indian-style food and spices, blending culinary tradition with modern dining.
+            </p>
+            <p>
+                The warm welcome and exceptional service relax and delight, while the sultry and intimate atmosphere sets the perfect scene for a flavorful experience. With premium service and high standards, Quick Eats is proud to serve meals that feel like home.
+            </p>
+        </div>
+    </div>
+</section>
+<!-- Flavour -->
+<section class="flavour-section">
+    <div class="container">
+        <div class="text-content">
+            <h2>We Create <span>Flavour</span></h2>
+            <div class="divider"></div>
+            <p>
+                The food that really transports you to Asia: The aroma of delicately balanced spices and the unforgettable flavor’s.
+                The Royal Sultan Restaurant & Bar offer delicious Indian food cooked in a real Tandoor (Clay Oven.)
+            </p>
+            <a asp-controller="Home" asp-action="Restaurant" class="ord-btn">ORDER NOW</a>
+        </div>
+
+        <div class="image-content">
+            <div class="image-wrapper">
+                <img src="../gallery/highlight.jpeg" alt="Food Table" />
+            </div>
+
+            <!-- Optional Floating Box -->
+            <div class="floating-box">
+                <h3>Signature Dish</h3>
+                <p>Try our chef's special platter cooked in a clay oven with authentic spices.</p>
+            </div>
+        </div>
+    </div>
+</section>
+<!--stats-section-->
+<section class="stats-section">
+    <div class="overlay"></div>
+    <div class="stats-content">
+        <div class="stat-item">
+            <h2 class="stat-number" data-target="@Model.HappyCustomers">0</h2>
+            <p>Happy Customers</p>
+        </div>
+        <div class="stat-item">
+            <h2 class="stat-number" data-target="@Model.AwardsWon">0</h2>
+            <p>Awards Won</p>
+        </div>
+        <div class="stat-item">
+            <h2 class="stat-number" data-target="@Model.HoursWorked">0</h2>
+            <p>Hours Worked</p>
+        </div>
+        <div class="stat-item">
+            <h2 class="stat-number" data-target="@Model.ServicesDone">0</h2>
+            <p>Services Done</p>
+        </div>
+    </div>
+</section>
+
+<script>
+    const counters = document.querySelectorAll('.stat-number');
+
+    counters.forEach(counter => {
+        const updateCount = () => {
+            const target = +counter.getAttribute('data-target');
+            const count = +counter.innerText;
+            const increment = target / 200;
+
+            if(count < target){
+                counter.innerText = Math.ceil(count + increment);
+                setTimeout(updateCount, 20);
+            } else {
+                counter.innerText = target;
+            }
+        };
+        updateCount();
+    });
+</script>

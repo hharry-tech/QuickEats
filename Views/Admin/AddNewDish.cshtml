@@ -1,0 +1,63 @@
+﻿@model quickeats.Models.Dish
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewBag.Title = "Add New Dish";
+    ViewBag.Active = "AddNewDish";
+    var restaurantList = ViewBag.RestaurantList as List<SelectListItem>;
+}
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Success"]
+    </div>
+}
+
+<main class="main-content">
+    <h1>Add New Dish</h1>
+
+    <form asp-action="AddNewDish" asp-controller="Admin" method="post" enctype="multipart/form-data">
+        <div>
+            <label for="name">Dish Name:</label>
+            <input type="text" id="name" name="Name" required />
+        </div>
+
+        <div>
+            <label for="restaurant">Select Restaurant:</label>
+            <select id="restaurant" name="RestaurantId" required>
+                <option value="">-- Select Restaurant --</option>
+                @if (restaurantList != null)
+                {
+                    foreach (var restaurant in restaurantList)
+                    {
+                        <option value="@restaurant.Value">@restaurant.Text</option>
+                    }
+                }
+            </select>
+        </div>
+
+        <div>
+            <label for="category">Category:</label>
+            <input type="text" id="category" name="Category" required />
+        </div>
+
+        <div>
+            <label for="price">Price:</label>
+            <input type="number" id="price" name="Price" step="0.01" required />
+        </div>
+
+        <div>
+            <label for="image">Upload Image:</label>
+            <input type="file" id="image" name="Dish_Image" accept="image/*" />
+        </div>
+
+        <div>
+            <label for="description">Description:</label>
+            <textarea id="description" name="Description" rows="4"></textarea>
+        </div>
+
+        <button type="submit">Add Dish</button>
+    </form>
+</main>

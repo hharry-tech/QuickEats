@@ -1,0 +1,74 @@
+﻿@model quickeats.Models.Order
+@{
+    ViewData["Title"] = "Track Order";
+}
+
+<!-- Header Section -->
+<div class="track-header">
+    <div class="track-header-overlay"></div>
+    <div class="track-header-content">
+        <h1>Track Your Order</h1>
+        <p>Enter your Order ID below to see the status</p>
+    </div>
+</div>
+
+<!-- Track Form -->
+<div class="track-order-form">
+    <form method="get" class="track-form">
+        <input name="id" placeholder="Enter Order ID (e.g., QE123456)" class="track-input" />
+        <button type="submit" class="btn-track">Track</button>
+    </form>
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="track-alert">@ViewBag.Error</div>
+    }
+</div>
+
+<!-- Order Details Card -->
+@if (Model != null)
+{
+    <div class="track-order-card">
+        <h3 class="card-title">Order Details</h3>
+        <table class="track-table">
+            <tbody>
+                <tr>
+                    <td class="label">Order ID</td>
+                    <td class="value">@Model.Id</td>
+                </tr>
+                <tr>
+                    <td class="label">Order Date</td>
+                    <td class="value">@Model.OrderDate.ToString("dd-MM-yyyy HH:mm")</td>
+                </tr>
+                <tr>
+                    <td class="label">Restaurant</td>
+                    <td class="value">@Model.RestaurantName</td>
+                </tr>
+                <tr>
+                    <td class="label">Dish & Quantity</td>
+                    <td class="value">@Model.DishName (x @Model.Quantity)</td>
+                </tr>
+                <tr>
+                    <td class="label">Total Amount</td>
+                    <td class="value total-amount">₹@Model.TotalPrice</td>
+                </tr>
+                <tr>
+                    <td class="label">Payment Method</td>
+                    <td class="value">
+                        <span class="badge @(Model.PaymentMethod == "COD" ? "badge-cod" : "badge-online")">
+                            @Model.PaymentMethod
+                        </span>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="label">Customer</td>
+                    <td class="value">@Model.CustomerName (@Model.Phone)</td>
+                </tr>
+                <tr>
+                    <td class="label">Delivery Address</td>
+                    <td class="value">@Model.Address</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+}

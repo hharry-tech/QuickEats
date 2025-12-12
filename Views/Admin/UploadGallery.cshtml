@@ -1,0 +1,28 @@
+﻿@model quickeats.Models.Gallery
+
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewBag.Title = "Upload Gallery";
+}
+
+<h2>Upload Gallery Image</h2>
+
+<form asp-action="UploadGallery" method="post" enctype="multipart/form-data">
+    <label>Title:</label>
+    <input asp-for="Title" class="form-control" required />
+
+    <label>Select Restaurant:</label>
+    <select asp-for="RestaurantId" asp-items="@(new SelectList(ViewBag.Restaurants, "Id", "Name"))" class="form-control">
+        <option value="">-- Select --</option>
+    </select>
+
+    <label>Image:</label>
+    <input asp-for="Image" type="file" class="form-control" required />
+
+    <button type="submit" class="btn btn-success mt-2">Upload</button>
+</form>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success mt-3">@TempData["SuccessMessage"]</div>
+}
